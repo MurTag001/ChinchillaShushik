@@ -12,6 +12,7 @@ django-extensions==4.1
 django-imagekit==6.1.1
 django-taggit==7.0.0
 executing==2.3.0
+git-filter-repo==2.47.0
 idna==3.20
 ipython==9.18.1
 ipython_pygments_lexers==1.1.1
@@ -26,6 +27,7 @@ psycopg==3.3.9
 psycopg-binary==3.3.9
 pure_eval==0.2.4
 Pygments==2.21.0
+python-dotenv==1.2.4
 requests==2.34.2
 sqlparse==0.6.1
 stack-data==0.6.3
