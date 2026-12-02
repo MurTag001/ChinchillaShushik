@@ -1,0 +1,30 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Альбомы{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'gallery/css/pages/album_list.css' %}">
+{% endblock styles %}
+
+{% block page_content %}    
+    <h1>Альбомы</h1>
+
+    <div class="grid">
+        {% for album in albums %}
+            <a href="{% url 'gallery:album_detail' album.pk %}" class="card">
+                {% if album.cover %}
+                    <img src="{{ album.cover.url }}" alt="{{ album.title }}">
+                {% else %}
+                    <div class="placeholder">Нет обложки</div>
+                {% endif %}
+                <div class="info">
+                    <h3>{{ album.title }}</h3>
+                    <p>Фотографий: {{ album.photos.count }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p>Альбомов пока нет.</p>
+        {% endfor %}
+    </div>
+{% endblock page_content %}
