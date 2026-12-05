@@ -67,12 +67,97 @@
     color: #2e6f27;
 }
 
-.nav-admin {
-    background-color: #2e6f27;
-    color: #ffffff;
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
 }
 
-.nav-admin:hover {
-    background-color: #23561e;
-    color: #ffffff;
+.nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1f3a52;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 4px 14px 4px 6px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-profile:hover {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2e6f27;
+}
+
+.nav-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2e6f27;
+    background-color: #ffffff;
+}
+
+.dropdown-arrow {
+    font-size: 12px;
+    margin-left: 2px;
+    color: #2e6f27;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    padding-top: 8px;
+    min-width: 170px;
+    z-index: 1000;
+}
+
+.profile-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu::before {
+    content: "";
+    position: absolute;
+    inset: 8px 0 0 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e6efe6;
+    z-index: -1;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #1f3a52;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:first-child {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.dropdown-item:last-child {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.dropdown-item:hover {
+    background-color: #edf7ed;
+    color: #2e6f27;
+}
+
+.dropdown-admin {
+    color: #2e6f27;
+    font-weight: 700;
+    border-top: 1px solid #f0f0f0;
 }

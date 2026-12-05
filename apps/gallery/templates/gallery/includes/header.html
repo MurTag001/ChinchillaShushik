@@ -11,9 +11,29 @@
 
         <nav class="site-nav">
             <a href="{% url 'gallery:album_list' %}" class="nav-link">Альбомы</a>
-            {% if user.is_staff %}
-                <a href="/admin/" class="nav-link nav-admin">Админка</a>
+            
+            {% if user.is_authenticated %}
+                <div class="profile-dropdown">
+                    <a href="{% url 'users:profile' %}" class="nav-profile">
+                        {% if user.avatar %}
+                            <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="nav-avatar">
+                        {% else %}
+                            <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="nav-avatar">
+                        {% endif %}
+                        <span>{{ user.first_name|default:user.username }}</span>
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+
+                    <div class="dropdown-menu">
+                        <a href="{% url 'users:profile' %}" class="dropdown-item">Мой профиль</a>
+                        {% if user.is_staff %}
+                            <a href="/admin/" class="dropdown-item dropdown-admin">Админка</a>
+                        {% endif %}
+                    </div>
+                </div>
             {% endif %}
         </nav>
+
+
     </div>
 </header>

@@ -1,0 +1,30 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'users/css/profile_edit.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<a href="javascript:history.back()">&larr; Назад</a>
+<div class="edit-profile-container">
+    <a href="{% url 'users:profile' %}" class="back-to-profile">← Назад в профиль</a>
+    <h2>Редактирование профиля</h2>
+
+    <div class="edit-avatar-preview">
+        {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="profile-avatar">
+        {% else %}
+            <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="profile-avatar-default">
+        {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="edit-profile-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-save-profile">
+            Сохранить изменения
+        </button>
+    </form>
+</div>
+{% endblock page_content %}

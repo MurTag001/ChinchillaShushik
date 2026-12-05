@@ -8,7 +8,7 @@
 {% endblock styles %}
 
 {% block page_content %}      
-    <a href="{% url 'gallery:album_list' %}" class="back">← Назад ко всем альбомам</a>
+    <a href="javascript:history.back()">&larr; Назад</a>
 
     <h1>{{ album.title }}</h1>
     {% if album.description %}

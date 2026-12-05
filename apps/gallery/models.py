@@ -1,7 +1,16 @@
+from django.conf import settings
 from django.db import models
 
 
 class Album(models.Model):
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='albums',
+        verbose_name='Автор',
+        null=True,
+        blank=True
+    )
     title = models.CharField(
         max_length=200,
         verbose_name='Название альбома'
