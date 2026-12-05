@@ -7,5 +7,6 @@ app_name = 'gallery'
 urlpatterns = [
     path('', views.HomePageView.as_view(), name="home_page"),
     path('album/', views.AlbumListView.as_view(), name='album_list'),
+    path('album/create/', views.AlbumCreateView.as_view(), name='album_create'),
     path('album/<int:pk>/', views.AlbumDetailView.as_view(), name='album_detail'),
 ]

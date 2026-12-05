@@ -1,0 +1,21 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'gallery/css/pages/album_form.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<div class="album-form-container">
+    <a href="javascript:history.back()">&larr; Назад</a> 
+    <h2>Создать новый альбом</h2>
+
+    <form method="post" enctype="multipart/form-data" class="album-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-create-submit">
+            Создать альбом
+        </button>
+    </form>
+</div>
+{% endblock page_content %}

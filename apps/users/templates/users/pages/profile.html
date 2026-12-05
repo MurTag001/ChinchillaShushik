@@ -30,9 +30,14 @@
             <p class="profile-date">На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}</p>
         </div>
 
-        <a href="{% url 'users:profile_edit' %}" class="btn-edit-profile">
+        <div class="profile-actions">
+            <a href="{% url 'users:profile_edit' %}" class="btn-edit-profile">
             Редактировать профиль
-        </a>
+            </a>
+            <a href="{% url 'gallery:album_create' %}" class="btn-create-album">
+            + Создать альбом
+            </a>
+        </div>
     </aside>
 
     <section class="profile-albums-section">
