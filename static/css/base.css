@@ -21,3 +21,16 @@ main {
   padding: 20px;
   box-sizing: border-box;
 }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: #2e6f27;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

@@ -8,12 +8,22 @@
 {% endblock styles %}
 
 {% block page_content %}      
-    <a href="javascript:history.back()">&larr; Назад</a>
+    <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
 
-    <h1>{{ album.title }}</h1>
-    {% if album.description %}
-        <p>{{ album.description }}</p>
-    {% endif %}
+    <div class="album-header">
+        <div>
+            <h1>{{ album.title }}</h1>
+            {% if album.description %}
+                <p class="album-description">{{ album.description }}</p>
+            {% endif %}
+        </div>
+
+        {% if is_author %}
+            <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">
+                + Добавить фото
+            </a>
+        {% endif %}
+    </div>
 
     <div class="grid">
         {% for photo in photos %}

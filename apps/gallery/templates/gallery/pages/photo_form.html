@@ -1,0 +1,23 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Добавить фото{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'gallery/css/pages/photo_form.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<div class="upload-photo-box">
+    <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
+    <h2>Добавить фотографии</h2>
+
+    <form method="post" enctype="multipart/form-data" class="upload-photo-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-upload-photo">
+            Загрузить фотографии
+        </button>
+    </form>
+</div>
+{% endblock page_content %}

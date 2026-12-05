@@ -1,0 +1,66 @@
+.upload-photo-box {
+  max-width: 500px;
+  margin: 20px auto;
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.back-to-album {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #2e6f27;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.back-to-album:hover {
+  text-decoration: underline;
+}
+
+.upload-photo-box h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #1f3a52;
+}
+
+.upload-photo-form p {
+  margin-bottom: 15px;
+}
+
+.upload-photo-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1f3a52;
+  font-size: 15px;
+}
+
+.upload-photo-form input[type="text"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.btn-upload-photo {
+  width: 100%;
+  padding: 12px;
+  background-color: #2e6f27;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-upload-photo:hover {
+  background-color: #23561e;
+}

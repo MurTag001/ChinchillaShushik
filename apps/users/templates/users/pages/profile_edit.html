@@ -6,7 +6,7 @@
 {% endblock styles %}
 
 {% block page_content %}
-<a href="javascript:history.back()">&larr; Назад</a>
+<a href="javascript:history.back()" class="back-link">&larr; Назад</a>
 <div class="edit-profile-container">
     <a href="{% url 'users:profile' %}" class="back-to-profile">← Назад в профиль</a>
     <h2>Редактирование профиля</h2>
