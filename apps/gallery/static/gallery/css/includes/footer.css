@@ -1,0 +1,23 @@
+.site-footer {
+    width: 100%;
+    min-height: 160px;
+    margin-top: 60px;
+    background-repeat: repeat-x;
+    background-position: bottom center;
+    background-size: auto 100%;
+    
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+.footer-content p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 8px 18px;
+    border-radius: 20px;
+}

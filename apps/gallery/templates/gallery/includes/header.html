@@ -1,1 +1,19 @@
-ВЕРХ
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'gallery/css/includes/header.css' %}">
+
+<header class="site-header" style="background-image: url('{% static 'images/sky-header.png' %}');">
+    <div class="header-container">
+        <a href="{% url 'gallery:home_page' %}" class="site-logo">
+            <img src="{% static 'images/favicon.png' %}" alt="Логотип Шушик" class="logo-img">
+            <span>Shushik</span>
+        </a>
+
+        <nav class="site-nav">
+            <a href="{% url 'gallery:album_list' %}" class="nav-link">Альбомы</a>
+            {% if user.is_staff %}
+                <a href="/admin/" class="nav-link nav-admin">Админка</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
