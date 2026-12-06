@@ -28,7 +28,7 @@
     <div class="grid">
         {% for photo in photos %}
             <div class="photo-card">
-                <a href="{{ photo.image.url }}" target="_blank">
+                <a href="{% url 'gallery:photo_detail' photo.pk %}">
                     <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
                 </a>
                 {% if photo.title %}

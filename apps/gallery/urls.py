@@ -10,4 +10,6 @@ urlpatterns = [
     path('album/create/', views.AlbumCreateView.as_view(), name='album_create'),
     path('album/<int:pk>/', views.AlbumDetailView.as_view(), name='album_detail'),
     path('album/<int:pk>/add-photo/', views.PhotoCreateView.as_view(), name='photo_add'),
+    path('photo/<int:pk>/', views.PhotoDetailView.as_view(), name='photo_detail'),
+    path('photo/<int:pk>/delete/', views.PhotoDeleteView.as_view(), name='photo_delete'),
 ]

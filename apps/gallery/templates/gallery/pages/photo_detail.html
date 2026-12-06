@@ -1,0 +1,43 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | {{ photo.title|default:"Фотография" }}{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'gallery/css/pages/photo_detail.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<div class="photo-detail-container">
+    <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
+
+    <div class="photo-detail-card">
+        <div class="photo-image-wrapper">
+            <a href="{{ photo.image.url }}" target="_blank" title="Открыть оригинал в новой вкладке">
+                <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+            </a>
+        </div>
+
+        <div class="photo-info-panel">
+            <h2>{{ photo.title|default:"Без названия" }}</h2>
+            
+            <div class="photo-meta">
+                <p><strong>Альбом:</strong> <a href="{% url 'gallery:album_detail' photo.album.pk %}">{{ photo.album.title }}</a></p>
+                {% if photo.album.author %}
+                    <p><strong>Автор:</strong> {{ photo.album.author.first_name|default:photo.album.author.username }}</p>
+                {% endif %}
+                <p><strong>Дата загрузки:</strong> {{ photo.uploaded_at|date:"d.m.Y в H:i" }}</p>
+            </div>
+
+            {% if is_author %}
+                <form action="{% url 'gallery:photo_delete' photo.pk %}" method="post" class="delete-photo-form" onsubmit="return confirm('Вы уверены, что хотите удалить эту фотографию?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-delete-photo">
+                        Удалить фотографию
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock page_content %}

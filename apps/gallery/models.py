@@ -1,5 +1,8 @@
-from django.conf import settings
+import os
 from django.db import models
+from django.db.models.signals import post_delete, pre_save
+from django.dispatch import receiver
+from django.conf import settings
 
 
 class Album(models.Model):
@@ -39,6 +42,25 @@ class Album(models.Model):
         return self.title
 
 
+@receiver(post_delete, sender=Album)
+def delete_album_cover_file(sender, instance, **kwargs):
+    if instance.cover and os.path.isfile(instance.cover.path):
+        os.remove(instance.cover.path)
+
+
+@receiver(pre_save, sender=Album)
+def delete_old_album_cover_on_change(sender, instance, **kwargs):
+    if not instance.pk:
+        return
+    try:
+        old_cover = Album.objects.get(pk=instance.pk).cover
+    except Album.DoesNotExist:
+        return
+    new_cover = instance.cover
+    if old_cover and old_cover != new_cover and os.path.isfile(old_cover.path):
+        os.remove(old_cover.path)
+
+
 class Photo(models.Model):
     album = models.ForeignKey(
         Album,
@@ -67,3 +89,9 @@ class Photo(models.Model):
 
     def __str__(self):
         return self.title or f'Фото #{self.id} ({self.album.title})'
+
+
+@receiver(post_delete, sender=Photo)
+def delete_photo_file(sender, instance, **kwargs):
+    if instance.image and os.path.isfile(instance.image.path):
+        os.remove(instance.image.path)

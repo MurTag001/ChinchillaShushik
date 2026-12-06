@@ -1,0 +1,88 @@
+.photo-detail-container {
+    max-width: 950px;
+    margin: 20px auto;
+}
+
+.photo-detail-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+}
+
+.photo-image-wrapper {
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    max-height: 75vh;
+}
+
+.photo-image-wrapper img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+}
+
+.photo-info-panel {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.photo-info-panel h2 {
+    margin: 0 0 16px;
+    color: #1f3a52;
+    font-size: 20px;
+    word-break: break-word;
+}
+
+.photo-meta {
+    flex-grow: 1;
+    color: #555555;
+    font-size: 14px;
+}
+
+.photo-meta p {
+    margin: 0 0 10px;
+}
+
+.photo-meta a {
+    color: #2e6f27;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.photo-meta a:hover {
+    text-decoration: underline;
+}
+
+.delete-photo-form {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.btn-delete-photo {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete-photo:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
