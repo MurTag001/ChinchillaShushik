@@ -1,0 +1,22 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'users/css/auth.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<div class="auth-container">
+    <h2>Регистрация</h2>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-auth-submit">Создать аккаунт</button>
+    </form>
+
+    <div class="auth-switch">
+        Уже есть аккаунт? <a href="{% url 'users:login' %}">Войти</a>
+    </div>
+</div>
+{% endblock page_content %}

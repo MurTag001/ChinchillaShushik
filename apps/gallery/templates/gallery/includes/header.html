@@ -29,11 +29,17 @@
                         {% if user.is_staff %}
                             <a href="/admin/" class="dropdown-item dropdown-admin">Админка</a>
                         {% endif %}
+                        <form action="{% url 'users:logout' %}" method="post" class="dropdown-logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item dropdown-logout">Выйти</button>
+                        </form>
                     </div>
                 </div>
+            {% else %}
+                <a href="{% url 'users:login' %}" class="nav-link">Войти</a>
+                <a href="{% url 'users:register' %}" class="nav-link nav-register">Регистрация</a>
             {% endif %}
         </nav>
-
 
     </div>
 </header>

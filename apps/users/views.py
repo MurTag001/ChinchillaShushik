@@ -1,8 +1,29 @@
+from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView
 from django.urls import reverse_lazy
-from django.views.generic import DetailView, UpdateView
-from .forms import UserProfileForm
+from django.views.generic import DetailView, UpdateView, CreateView
+from .forms import UserProfileForm, UserRegisterForm, UserLoginForm
 from .models import User
+
+
+class RegisterView(CreateView):
+    model = User
+    form_class = UserRegisterForm
+    template_name = 'users/pages/register.html'
+    success_url = reverse_lazy('users:profile')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        login(self.request, self.object, backend='users.backends.EmailOrUsernameBackend')
+        return response
+
+
+class CustomLoginView(LoginView):
+    form_class = UserLoginForm
+    template_name = 'users/pages/login.html'
+    redirect_authenticated_user = True
+
 
 class ProfileDetailView(LoginRequiredMixin, DetailView):
     model = User

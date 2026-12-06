@@ -161,3 +161,33 @@
     font-weight: 700;
     border-top: 1px solid #f0f0f0;
 }
+
+.nav-register {
+    background-color: #2e6f27;
+    color: #ffffff;
+}
+
+.nav-register:hover {
+    background-color: #23561e;
+    color: #ffffff;
+}
+
+.dropdown-logout-form {
+    margin: 0;
+}
+
+.dropdown-logout {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-top: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-family: inherit;
+    color: #dc2626;
+}
+
+.dropdown-logout:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
