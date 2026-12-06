@@ -1,7 +1,7 @@
 {% extends "gallery/base.html" %}
 {% load static %}
 
-{% block page_title %}{{ block.super }} | Фото{% endblock page_title %}
+{% block page_title %}{{ block.super }} | ФотоАльбом{% endblock page_title %}
 
 {% block styles %}
   <link rel="stylesheet" href="{% static 'gallery/css/pages/album_detail.css' %}">
@@ -19,10 +19,20 @@
         </div>
 
         {% if is_author %}
-            <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">
-                + Добавить фото
-            </a>
+            <div class="album-actions">
+                <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">
+                    + Добавить фото
+                </a>
+                <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">
+                    Редактировать
+                </a>
+                <form action="{% url 'gallery:album_delete' album.pk %}" method="post" class="inline-form" onsubmit="return confirm('Удалить альбом «{{ album.title }}» вместе со всеми фотографиями?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-delete-album">Удалить</button>
+                </form>
+            </div>
         {% endif %}
+
     </div>
 
     <div class="grid">

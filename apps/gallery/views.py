@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy, reverse
-from django.views.generic import TemplateView, ListView, DetailView, CreateView, FormView, DeleteView
+from django.views.generic import TemplateView, ListView, DetailView, CreateView, FormView, DeleteView, UpdateView
 from .models import Album, Photo
 from .forms import AlbumForm, PhotoForm
 
@@ -42,25 +42,6 @@ class AlbumCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-<<<<<<< Updated upstream
-@receiver(post_delete, sender=Album)
-def delete_album_cover_file(sender, instance, **kwargs):
-    if instance.cover and os.path.isfile(instance.cover.path):
-        os.remove(instance.cover.path)
-
-
-@receiver(pre_save, sender=Album)
-def delete_old_album_cover_on_change(sender, instance, **kwargs):
-    if not instance.pk:
-        return
-    try:
-        old_cover = Album.objects.get(pk=instance.pk).cover
-    except Album.DoesNotExist:
-        return
-    new_cover = instance.cover
-    if old_cover and old_cover != new_cover and os.path.isfile(old_cover.path):
-        os.remove(old_cover.path)
-=======
 class AlbumUpdateView(LoginRequiredMixin, UpdateView):
     model = Album
     form_class = AlbumForm
@@ -90,7 +71,37 @@ class AlbumDeleteView(LoginRequiredMixin, DeleteView):
         if self.object.author != request.user:
             raise PermissionDenied('Вы не можете удалять чужой альбом.')
         return super().dispatch(request, *args, **kwargs)
->>>>>>> Stashed changes
+
+
+class AlbumUpdateView(LoginRequiredMixin, UpdateView):
+    model = Album
+    form_class = AlbumForm
+    template_name = 'gallery/pages/album_form.html'
+
+    def dispatch(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if self.object.author != request.user:
+            raise PermissionDenied('Вы не можете редактировать чужой альбом.')
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['is_edit'] = True
+        return context
+
+    def get_success_url(self):
+        return reverse('gallery:album_detail', kwargs={'pk': self.object.pk})
+
+
+class AlbumDeleteView(LoginRequiredMixin, DeleteView):
+    model = Album
+    success_url = reverse_lazy('users:profile')
+
+    def dispatch(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if self.object.author != request.user:
+            raise PermissionDenied('Вы не можете удалять чужой альбом.')
+        return super().dispatch(request, *args, **kwargs)
 
 
 class PhotoCreateView(LoginRequiredMixin, FormView):
@@ -148,4 +159,3 @@ class PhotoDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_success_url(self):
         return reverse('gallery:album_detail', kwargs={'pk': self.object.album.pk})
-

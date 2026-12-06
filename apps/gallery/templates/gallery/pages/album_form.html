@@ -6,15 +6,19 @@
 {% endblock styles %}
 
 {% block page_content %}
+<a href="javascript:history.back()" class="back-link">&larr; Назад</a> 
 <div class="album-form-container">
-    <a href="javascript:history.back()" class="back-link">&larr; Назад</a> 
-    <h2>Создать новый альбом</h2>
+    {% if is_edit %}
+        <h2>Редактировать альбом</h2>
+    {% else %}
+        <h2>Создать новый альбом</h2>
+    {% endif %}
 
     <form method="post" enctype="multipart/form-data" class="album-form">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn-create-submit">
-            Создать альбом
+            {% if is_edit %}Сохранить изменения{% else %}Создать альбом{% endif %}
         </button>
     </form>
 </div>

@@ -55,3 +55,43 @@
   color: #333;
   margin: 0;
 }
+.album-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.inline-form {
+    margin: 0;
+}
+.btn-edit-album {
+    padding: 10px 16px;
+    background-color: #edf7ed;
+    color: #2e6f27;
+    border: 1px solid #2e6f27;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-edit-album:hover {
+    background-color: #2e6f27;
+    color: #ffffff;
+}
+.btn-delete-album {
+    padding: 10px 16px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-delete-album:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
