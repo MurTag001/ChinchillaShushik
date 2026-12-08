@@ -43,7 +43,12 @@
             <div class="photo-meta">
                 <p><strong>Альбом:</strong> <a href="{% url 'gallery:album_detail' photo.album.pk %}">{{ photo.album.title }}</a></p>
                 {% if photo.album.author %}
-                    <p><strong>Автор:</strong> {{ photo.album.author.first_name|default:photo.album.author.username }}</p>
+                    <p>
+                        <strong>Автор:</strong> 
+                        <a href="{% url 'users:public_profile' photo.album.author.username %}">
+                            {{ photo.album.author.first_name|default:photo.album.author.username }}
+                        </a>
+                    </p>
                 {% endif %}
                 <p><strong>Дата загрузки:</strong> {{ photo.uploaded_at|date:"d.m.Y в H:i" }}</p>
             </div>

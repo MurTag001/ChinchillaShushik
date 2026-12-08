@@ -46,3 +46,15 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+class PublicProfileView(DetailView):
+    model = User
+    template_name = 'users/pages/public_profile.html'
+    context_object_name = 'profile_user'
+    slug_field = 'username'
+    slug_url_kwarg = 'username'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['user_albums'] = self.object.albums.all()
+        return context

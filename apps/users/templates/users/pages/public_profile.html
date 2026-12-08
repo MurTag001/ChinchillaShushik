@@ -1,0 +1,62 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | {{ profile_user.first_name|default:profile_user.username }}{% endblock page_title %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'users/css/profile.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+<div class="profile-page">
+    <aside class="profile-card">
+        {% if profile_user.avatar %}
+            <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+        {% else %}
+            <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="profile-avatar-default">
+        {% endif %}
+
+        <div class="profile-details">
+            <h2>
+                {% if profile_user.first_name or profile_user.last_name %}
+                    {{ profile_user.first_name }} {{ profile_user.last_name }}
+                {% else %}
+                    {{ profile_user.username }}
+                {% endif %}
+            </h2>
+            <p class="profile-detail-text">Логин: <strong>{{ profile_user.username }}</strong></p>
+            <p class="profile-date">На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}</p>
+        </div>
+
+        {% if user == profile_user %}
+            <a href="{% url 'users:profile' %}" class="btn-edit-profile">
+                Перейти в личный кабинет
+            </a>
+        {% endif %}
+    </aside>
+
+    <section class="profile-albums-section">
+        <h3 class="profile-albums-title">
+            Альбомы пользователя ({{ user_albums.count }})
+        </h3>
+        
+        <div class="profile-albums-grid">
+            {% for album in user_albums %}
+                <a href="{% url 'gallery:album_detail' album.pk %}" class="album-card">
+                    {% if album.cover %}
+                        <img src="{{ album.cover.url }}" alt="{{ album.title }}" class="album-card-cover">
+                    {% else %}
+                        <div class="album-card-placeholder">Нет обложки</div>
+                    {% endif %}
+                    <div class="album-card-info">
+                        <h4>{{ album.title }}</h4>
+                        <p>Фотографий: {{ album.photos.count }}</p>
+                    </div>
+                </a>
+            {% empty %}
+                <p class="profile-detail-text">У пользователя пока нет созданных альбомов.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock page_content %}

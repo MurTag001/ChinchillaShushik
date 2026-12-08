@@ -21,7 +21,15 @@
                 {% endif %}
                 <div class="info">
                     <h3>{{ album.title }}</h3>
-                    <p>Фотографий: {{ album.photos.count }}</p>
+                    
+                    <div class="album-card-footer">
+                        <span>Фотографий: {{ album.photos.count }}</span>
+                        {% if album.author %}
+                            <span class="album-card-author">
+                                Автор: {{ album.author.first_name|default:album.author.username }}
+                            </span>
+                        {% endif %}
+                    </div>
                 </div>
             </a>
         {% empty %}

@@ -95,3 +95,29 @@
     color: #ffffff;
     border-color: #dc2626;
 }
+.album-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 10px;
+    font-size: 14px;
+    color: #555555;
+}
+.author-mini-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #2e6f27;
+    background-color: #ffffff;
+}
+.author-link {
+    color: #2e6f27;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+.author-link:hover {
+    color: #23561e;
+    text-decoration: underline;
+}

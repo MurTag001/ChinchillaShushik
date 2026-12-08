@@ -13,9 +13,25 @@
     <div class="album-header">
         <div>
             <h1>{{ album.title }}</h1>
-            {% if album.description %}
-                <p class="album-description">{{ album.description }}</p>
-            {% endif %}
+            {% if album.author %}
+            <div class="album-author">
+                {% if album.author.avatar %}
+                    <img src="{{ album.author.avatar.url }}" alt="{{ album.author.username }}" class="author-mini-avatar">
+                {% else %}
+                    <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="author-mini-avatar">
+                {% endif %}
+                <span>
+                    Автор: 
+                    <a href="{% url 'users:public_profile' album.author.username %}" class="author-link">
+                        {{ album.author.first_name|default:album.author.username }}
+                    </a>
+                </span>
+            </div>
+        {% endif %}
+
+        {% if album.description %}
+            <p class="album-description">{{ album.description }}</p>
+        {% endif %}
         </div>
 
         {% if is_author %}
