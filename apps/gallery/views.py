@@ -1,7 +1,10 @@
+import json
+from django.http import JsonResponse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy, reverse
+from django.views import View
 from django.views.generic import TemplateView, ListView, DetailView, CreateView, FormView, DeleteView, UpdateView
 from .models import Album, Photo
 from .forms import AlbumForm, PhotoForm
@@ -159,3 +162,23 @@ class PhotoDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_success_url(self):
         return reverse('gallery:album_detail', kwargs={'pk': self.object.album.pk})
+
+class PhotoUpdateTitleView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        
+        if photo.album.author != request.user:
+            return JsonResponse({'error': 'Нет прав для редактирования'}, status=403)
+        
+        try:
+            data = json.loads(request.body)
+            new_title = data.get('title', '').strip()
+            photo.title = new_title
+            photo.save(update_fields=['title'])
+            
+            return JsonResponse({
+                'status': 'ok',
+                'title': photo.title or 'Без названия'
+            })
+        except json.JSONDecodeError:
+            return JsonResponse({'error': 'Некорректные данные'}, status=400)

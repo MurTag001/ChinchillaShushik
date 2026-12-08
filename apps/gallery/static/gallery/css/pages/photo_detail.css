@@ -35,11 +35,83 @@
     justify-content: space-between;
 }
 
-.photo-info-panel h2 {
-    margin: 0 0 16px;
+.title-edit-wrapper {
+    margin-bottom: 16px;
+}
+
+.title-display-block {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.title-display-block h2 {
+    margin: 0;
     color: #1f3a52;
     font-size: 20px;
     word-break: break-word;
+}
+
+.btn-icon-edit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-icon-edit:hover {
+    opacity: 1;
+    background-color: #edf7ed;
+}
+
+.title-edit-block input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #2e6f27;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-save-mini,
+.btn-cancel-mini {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-save-mini {
+    background-color: #2e6f27;
+    color: #ffffff;
+}
+
+.btn-save-mini:hover {
+    background-color: #23561e;
+}
+
+.btn-cancel-mini {
+    background-color: #eeeeee;
+    color: #333333;
+}
+
+.btn-cancel-mini:hover {
+    background-color: #e0e0e0;
 }
 
 .photo-meta {

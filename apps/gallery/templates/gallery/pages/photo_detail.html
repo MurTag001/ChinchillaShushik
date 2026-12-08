@@ -19,8 +19,27 @@
         </div>
 
         <div class="photo-info-panel">
-            <h2>{{ photo.title|default:"Без названия" }}</h2>
-            
+            <div class="title-edit-wrapper" 
+                 data-update-url="{% url 'gallery:photo_update_title' photo.pk %}" 
+                 data-csrf="{{ csrf_token }}">
+                <div id="title-display-block" class="title-display-block">
+                    <h2 id="photo-title-text">{{ photo.title|default:"Без названия" }}</h2>
+                    {% if is_author %}
+                        <button type="button" id="btn-start-edit" class="btn-icon-edit" title="Изменить название">✏️</button>
+                    {% endif %}
+                </div>
+
+                {% if is_author %}
+                    <div id="title-edit-block" class="title-edit-block" style="display: none;">
+                        <input type="text" id="photo-title-input" value="{{ photo.title }}" placeholder="Введите название">
+                        <div class="edit-buttons">
+                            <button type="button" id="btn-save-title" class="btn-save-mini">Сохранить</button>
+                            <button type="button" id="btn-cancel-edit" class="btn-cancel-mini">Отмена</button>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
             <div class="photo-meta">
                 <p><strong>Альбом:</strong> <a href="{% url 'gallery:album_detail' photo.album.pk %}">{{ photo.album.title }}</a></p>
                 {% if photo.album.author %}
@@ -41,3 +60,9 @@
     </div>
 </div>
 {% endblock page_content %}
+
+{% block scripts %}
+    {% if is_author %}
+        <script src="{% static 'gallery/js/photo_detail.js' %}"></script>
+    {% endif %}
+{% endblock scripts %}
