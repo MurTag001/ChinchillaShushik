@@ -28,6 +28,10 @@ class Album(models.Model):
         null=True,
         verbose_name='Обложка альбома'
     )
+    is_private = models.BooleanField(
+        default=False,
+        verbose_name='Приватный альбом'
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Дата создания'

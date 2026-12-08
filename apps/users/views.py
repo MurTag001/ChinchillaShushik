@@ -56,5 +56,8 @@ class PublicProfileView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['user_albums'] = self.object.albums.all()
+        albums = self.object.albums.all()
+        if self.request.user != self.object:
+            albums = albums.filter(is_private=False)
+        context['user_albums'] = albums
         return context

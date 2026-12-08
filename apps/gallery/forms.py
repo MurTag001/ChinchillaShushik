@@ -20,16 +20,16 @@ class MultipleFileField(forms.FileField):
 class AlbumForm(forms.ModelForm):
     class Meta:
         model = Album
-        fields = ['title', 'description', 'cover']
+        fields = ['title', 'description', 'cover', 'is_private']
         labels = {
             'title': 'Название альбома',
             'description': 'Описание',
             'cover': 'Обложка альбома',
+            'is_private': 'Приватный альбом (виден только мне)',
         }
         widgets = {
             'description': forms.Textarea(attrs={'rows': 4}),
         }
-
 
 
 class PhotoForm(forms.Form):

@@ -19,11 +19,20 @@ class AlbumListView(ListView):
     template_name = 'gallery/pages/album_list.html'
     context_object_name = 'albums'
 
+    def get_queryset(self):
+        return Album.objects.filter(is_private=False).select_related('author')
+
 
 class AlbumDetailView(DetailView):
     model = Album
     template_name = 'gallery/pages/album_detail.html'
     context_object_name = 'album'
+
+    def get_object(self, queryset=None):
+        album = super().get_object(queryset)
+        if album.is_private and album.author != self.request.user:
+            raise PermissionDenied('Этот альбом является приватным.')
+        return album
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -142,6 +151,12 @@ class PhotoDetailView(DetailView):
     model = Photo
     template_name = 'gallery/pages/photo_detail.html'
     context_object_name = 'photo'
+
+    def get_object(self, queryset=None):
+        photo = super().get_object(queryset)
+        if photo.album.is_private and photo.album.author != self.request.user:
+            raise PermissionDenied('Эта фотография находится в приватном альбоме.')
+        return photo
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

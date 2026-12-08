@@ -15,11 +15,37 @@
     {% endif %}
 
     <form method="post" enctype="multipart/form-data" class="album-form">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn-create-submit">
-            {% if is_edit %}Сохранить изменения{% else %}Создать альбом{% endif %}
-        </button>
-    </form>
+    {% csrf_token %}
+    
+    {{ form.non_field_errors }}
+
+    <p>
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {{ form.title.errors }}
+    </p>
+
+    <p>
+        {{ form.description.label_tag }}
+        {{ form.description }}
+        {{ form.description.errors }}
+    </p>
+
+    <p>
+        {{ form.cover.label_tag }}
+        {{ form.cover }}
+        {{ form.cover.errors }}
+    </p>
+
+    <p class="checkbox-row">
+        {{ form.is_private }}
+        <label for="{{ form.is_private.id_for_label }}">Приватный альбом (виден только мне)</label>
+        {{ form.is_private.errors }}
+    </p>
+
+    <button type="submit" class="btn-create-submit">
+        {% if is_edit %}Сохранить изменения{% else %}Создать альбом{% endif %}
+    </button>
+</form>
 </div>
 {% endblock page_content %}

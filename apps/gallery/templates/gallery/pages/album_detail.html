@@ -12,7 +12,10 @@
 
     <div class="album-header">
         <div>
-            <h1>{{ album.title }}</h1>
+            <h1>
+                {% if album.is_private %}<span title="Приватный альбом">🔒</span> {% endif %}
+                {{ album.title }}
+            </h1>
             {% if album.author %}
             <div class="album-author">
                 {% if album.author.avatar %}
