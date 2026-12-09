@@ -43,3 +43,41 @@ class PhotoForm(forms.Form):
         label='Общая подпись к фото (необязательно)',
         widget=forms.TextInput(attrs={'placeholder': 'Например: Шушик на прогулке'})
     )
+
+SORT_CHOICES = (('newest', 'Сначала новые'), ('oldest', 'Сначала старые'), ('title_asc', 'По названию (А–Я)'), ('title_desc', 'По названию (Я–А)'))
+
+class AlbumSearchForm(forms.Form):
+    q = forms.CharField(
+        required=False,
+        label='Поиск альбомов',
+        widget=forms.TextInput(
+            attrs={
+                'placeholder': 'Название, описание или автор…',
+                'class': 'search-input',
+                'autocomplete': 'off',
+                'aria-label': 'Поиск альбомов'
+                }
+            )
+    )
+    sort = forms.ChoiceField(
+        required=False,
+        label='Сортировка',
+        choices=(('', 'Сортировка'),) + SORT_CHOICES, initial='newest')
+
+class PhotoSearchForm(forms.Form):
+    q = forms.CharField(
+        required=False,
+        label='Поиск фотографий',
+        widget=forms.TextInput(
+            attrs={
+                'placeholder': 'Введите подпись фотографии…',
+                'class': 'search-input',
+                'autocomplete': 'off',
+                'aria-label': 'Поиск фотографий'
+                }
+            )
+    )
+    sort = forms.ChoiceField(
+        required=False,
+        label='Сортировка',
+        choices=(('', 'Сортировка'),) + SORT_CHOICES, initial='newest')

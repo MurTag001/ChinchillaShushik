@@ -1,17 +1,36 @@
 import json
-from django.http import JsonResponse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
-from django.urls import reverse_lazy, reverse
+from django.template.loader import render_to_string
+from django.urls import reverse, reverse_lazy
 from django.views import View
-from django.views.generic import TemplateView, ListView, DetailView, CreateView, FormView, DeleteView, UpdateView
+from django.views.generic import (
+    TemplateView,
+    ListView,
+    DetailView,
+    CreateView,
+    FormView,
+    DeleteView,
+    UpdateView,
+)
 from .models import Album, Photo
-from .forms import AlbumForm, PhotoForm
+from .forms import (
+    AlbumForm,
+    PhotoForm,
+    AlbumSearchForm,
+    PhotoSearchForm,
+)
+
+
+def is_ajax_request(request):
+    return request.headers.get('x-requested-with') == 'XMLHttpRequest'
 
 
 class HomePageView(TemplateView):
-    template_name = "gallery/pages/index.html"
+    template_name = 'gallery/pages/index.html'
 
 
 class AlbumListView(ListView):
@@ -20,7 +39,54 @@ class AlbumListView(ListView):
     context_object_name = 'albums'
 
     def get_queryset(self):
-        return Album.objects.filter(is_private=False).select_related('author')
+        queryset = Album.objects.filter(
+            is_private=False
+        ).select_related('author')
+        self.filter_form = AlbumSearchForm(self.request.GET or None)
+
+        if self.filter_form.is_valid():
+            query = self.filter_form.cleaned_data.get('q', '').strip()
+            sort = self.filter_form.cleaned_data.get('sort') or 'newest'
+
+            if query:
+                queryset = queryset.filter(
+                    Q(title__icontains=query)
+                    | Q(description__icontains=query)
+                    | Q(author__username__icontains=query)
+                    | Q(author__first_name__icontains=query)
+                    | Q(author__last_name__icontains=query)
+                )
+
+            ordering = {
+                'newest': ('-created_at', '-pk'),
+                'oldest': ('created_at', 'pk'),
+                'title_asc': ('title', '-created_at'),
+                'title_desc': ('-title', '-created_at'),
+            }
+            queryset = queryset.order_by(
+                *ordering.get(sort, ordering['newest'])
+            )
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['filter_form'] = getattr(
+            self,
+            'filter_form',
+            AlbumSearchForm(self.request.GET or None),
+        )
+        return context
+
+    def render_to_response(self, context, **kwargs):
+        if is_ajax_request(self.request):
+            html = render_to_string(
+                'gallery/includes/_album_grid.html',
+                context,
+                request=self.request,
+            )
+            return HttpResponse(html, **kwargs)
+        return super().render_to_response(context, **kwargs)
 
 
 class AlbumDetailView(DetailView):
@@ -36,11 +102,45 @@ class AlbumDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['photos'] = self.object.photos.all()
+        self.filter_form = PhotoSearchForm(self.request.GET or None)
+        photos = self.object.photos.all()
+
+        if self.filter_form.is_valid():
+            query = self.filter_form.cleaned_data.get('q', '').strip()
+            sort = self.filter_form.cleaned_data.get('sort') or 'newest'
+
+            if query:
+                photos = photos.filter(title__icontains=query)
+
+            ordering = {
+                'newest': ('-uploaded_at', '-pk'),
+                'oldest': ('uploaded_at', 'pk'),
+                'title_asc': ('title', '-uploaded_at'),
+                'title_desc': ('-title', '-uploaded_at'),
+            }
+            photos = photos.order_by(
+                *ordering.get(sort, ordering['newest'])
+            )
+        else:
+            photos = photos.order_by('-uploaded_at', '-pk')
+
+        context['photos'] = photos
+        context['filter_form'] = self.filter_form
         context['is_author'] = (
-            self.request.user.is_authenticated and self.request.user == self.object.author
+            self.request.user.is_authenticated
+            and self.request.user == self.object.author
         )
         return context
+
+    def render_to_response(self, context, **kwargs):
+        if is_ajax_request(self.request):
+            html = render_to_string(
+                'gallery/includes/_photo_grid.html',
+                context,
+                request=self.request,
+            )
+            return HttpResponse(html, **kwargs)
+        return super().render_to_response(context, **kwargs)
 
 
 class AlbumCreateView(LoginRequiredMixin, CreateView):
@@ -52,37 +152,6 @@ class AlbumCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.author = self.request.user
         return super().form_valid(form)
-
-
-class AlbumUpdateView(LoginRequiredMixin, UpdateView):
-    model = Album
-    form_class = AlbumForm
-    template_name = 'gallery/pages/album_form.html'
-
-    def dispatch(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        if self.object.author != request.user:
-            raise PermissionDenied('Вы не можете редактировать чужой альбом.')
-        return super().dispatch(request, *args, **kwargs)
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['is_edit'] = True
-        return context
-
-    def get_success_url(self):
-        return reverse('gallery:album_detail', kwargs={'pk': self.object.pk})
-
-
-class AlbumDeleteView(LoginRequiredMixin, DeleteView):
-    model = Album
-    success_url = reverse_lazy('users:profile')
-
-    def dispatch(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        if self.object.author != request.user:
-            raise PermissionDenied('Вы не можете удалять чужой альбом.')
-        return super().dispatch(request, *args, **kwargs)
 
 
 class AlbumUpdateView(LoginRequiredMixin, UpdateView):
@@ -139,7 +208,7 @@ class PhotoCreateView(LoginRequiredMixin, FormView):
             Photo.objects.create(
                 album=self.album,
                 image=image,
-                title=title
+                title=title,
             )
         return super().form_valid(form)
 
@@ -181,19 +250,17 @@ class PhotoDeleteView(LoginRequiredMixin, DeleteView):
 class PhotoUpdateTitleView(LoginRequiredMixin, View):
     def post(self, request, pk):
         photo = get_object_or_404(Photo, pk=pk)
-        
+
         if photo.album.author != request.user:
             return JsonResponse({'error': 'Нет прав для редактирования'}, status=403)
-        
+
         try:
             data = json.loads(request.body)
-            new_title = data.get('title', '').strip()
-            photo.title = new_title
+            photo.title = data.get('title', '').strip()
             photo.save(update_fields=['title'])
-            
             return JsonResponse({
                 'status': 'ok',
-                'title': photo.title or 'Без названия'
+                'title': photo.title or 'Без названия',
             })
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Некорректные данные'}, status=400)

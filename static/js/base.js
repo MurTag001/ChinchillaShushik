@@ -1,0 +1,1 @@
+import '/static/gallery/js/ajax_search.js';

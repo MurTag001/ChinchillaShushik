@@ -4,36 +4,26 @@
 {% block page_title %}{{ block.super }} | Альбомы{% endblock page_title %}
 
 {% block styles %}
+  <link rel="stylesheet" href="{% static 'gallery/css/includes/ajax_search.css' %}">
   <link rel="stylesheet" href="{% static 'gallery/css/pages/album_list.css' %}">
 {% endblock styles %}
 
-{% block page_content %}  
-<a href="javascript:history.back()" class="back-link">&larr; Назад</a>  
+{% block page_content %}
+    <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
     <h1>Альбомы</h1>
 
-    <div class="grid">
-        {% for album in albums %}
-            <a href="{% url 'gallery:album_detail' album.pk %}" class="card">
-                {% if album.cover %}
-                    <img src="{{ album.cover.url }}" alt="{{ album.title }}">
-                {% else %}
-                    <div class="placeholder">Нет обложки</div>
-                {% endif %}
-                <div class="info">
-                    <h3>{{ album.title }}</h3>
-                    
-                    <div class="album-card-footer">
-                        <span>Фотографий: {{ album.photos.count }}</span>
-                        {% if album.author %}
-                            <span class="album-card-author">
-                                Автор: {{ album.author.first_name|default:album.author.username }}
-                            </span>
-                        {% endif %}
-                    </div>
-                </div>
-            </a>
-        {% empty %}
-            <p>Альбомов пока нет.</p>
-        {% endfor %}
+    <form method="get" 
+        class="gallery-filter-form js-ajax-filter" 
+        data-endpoint="{% url 'gallery:album_list' %}" 
+        data-results="#album-results">
+        {{ filter_form.q }}
+        {{ filter_form.sort }}
+        <button type="submit">Найти</button>
+        <a href="{% url 'gallery:album_list' %}" class="js-filter-reset">Сбросить</a>
+    </form>
+
+    <div id="album-results">
+        {% include "gallery/includes/_album_grid.html" %}
     </div>
+    
 {% endblock page_content %}

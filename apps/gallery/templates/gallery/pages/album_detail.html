@@ -4,10 +4,11 @@
 {% block page_title %}{{ block.super }} | ФотоАльбом{% endblock page_title %}
 
 {% block styles %}
+  <link rel="stylesheet" href="{% static 'gallery/css/includes/ajax_search.css' %}">
   <link rel="stylesheet" href="{% static 'gallery/css/pages/album_detail.css' %}">
 {% endblock styles %}
 
-{% block page_content %}      
+{% block page_content %}
     <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
 
     <div class="album-header">
@@ -17,24 +18,24 @@
                 {{ album.title }}
             </h1>
             {% if album.author %}
-            <div class="album-author">
-                {% if album.author.avatar %}
-                    <img src="{{ album.author.avatar.url }}" alt="{{ album.author.username }}" class="author-mini-avatar">
-                {% else %}
-                    <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="author-mini-avatar">
-                {% endif %}
-                <span>
-                    Автор: 
-                    <a href="{% url 'users:public_profile' album.author.username %}" class="author-link">
-                        {{ album.author.first_name|default:album.author.username }}
-                    </a>
-                </span>
-            </div>
-        {% endif %}
+                <div class="album-author">
+                    {% if album.author.avatar %}
+                        <img src="{{ album.author.avatar.url }}" alt="{{ album.author.username }}" class="author-mini-avatar">
+                    {% else %}
+                        <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="author-mini-avatar">
+                    {% endif %}
+                    <span>
+                        Автор:
+                        <a href="{% url 'users:public_profile' album.author.username %}" class="author-link">
+                            {{ album.author.first_name|default:album.author.username }}
+                        </a>
+                    </span>
+                </div>
+            {% endif %}
 
-        {% if album.description %}
-            <p class="album-description">{{ album.description }}</p>
-        {% endif %}
+            {% if album.description %}
+                <p class="album-description">{{ album.description }}</p>
+            {% endif %}
         </div>
 
         {% if is_author %}
@@ -54,18 +55,18 @@
 
     </div>
 
-    <div class="grid">
-        {% for photo in photos %}
-            <div class="photo-card">
-                <a href="{% url 'gallery:photo_detail' photo.pk %}">
-                    <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
-                </a>
-                {% if photo.title %}
-                    <p class="caption">{{ photo.title }}</p>
-                {% endif %}
-            </div>
-        {% empty %}
-            <p>В этом альбоме пока нет фотографий.</p>
-        {% endfor %}
+    <form method="get" 
+        class="gallery-filter-form js-ajax-filter" 
+        data-endpoint="{% url 'gallery:album_detail' album.pk %}" 
+        data-results="#photo-results">
+        {{ filter_form.q }}
+        {{ filter_form.sort }}
+        <button type="submit">Найти</button>
+        <a href="{% url 'gallery:album_detail' album.pk %}" class="js-filter-reset">Сбросить</a>
+    </form>
+
+    <div id="photo-results">
+        {% include "gallery/includes/_photo_grid.html" %}
     </div>
+
 {% endblock page_content %}

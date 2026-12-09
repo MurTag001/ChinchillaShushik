@@ -1,0 +1,24 @@
+<div class="grid">
+  {% for album in albums %}
+  <a href="{% url 'gallery:album_detail' album.pk %}" class="card">
+    {% if album.cover %}
+    <img src="{{ album.cover.url }}" alt="{{ album.title }}"/>
+    {% else %}
+    <div class="placeholder">Нет обложки</div>
+    {% endif %}
+    <div class="info">
+      <h3>{{ album.title }}</h3>
+      <div class="album-card-footer">
+        <span>Фотографий: {{ album.photos.count }}</span>
+        {% if album.author %}
+        <span class="album-card-author">
+          Автор: {{ album.author.first_name|default:album.author.username}}
+        </span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <p class="gallery-empty">Альбомов пока нет.</p>
+  {% endfor %}
+</div>
