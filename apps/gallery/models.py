@@ -81,6 +81,12 @@ class Photo(models.Model):
         upload_to='gallery/photos/%Y/%m/',
         verbose_name='Фотография'
     )
+    likes = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name='liked_photos',
+        blank=True,
+        verbose_name='Лайки'
+    )
     uploaded_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Дата загрузки'
@@ -99,3 +105,42 @@ class Photo(models.Model):
 def delete_photo_file(sender, instance, **kwargs):
     if instance.image and os.path.isfile(instance.image.path):
         os.remove(instance.image.path)
+
+
+class Comment(models.Model):
+    photo = models.ForeignKey(
+        Photo,
+        on_delete=models.CASCADE,
+        related_name='comments',
+        verbose_name='Фотография'
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='photo_comments',
+        verbose_name='Автор'
+    )
+    parent = models.ForeignKey(
+        'self',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='replies',
+        verbose_name='Родительский комментарий'
+    )
+    text = models.TextField(
+        max_length=1000,
+        verbose_name='Текст комментария'
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Дата создания'
+    )
+
+    class Meta:
+        verbose_name = 'Комментарий'
+        verbose_name_plural = 'Комментарии'
+        ordering = ['created_at']
+
+    def __str__(self):
+        return f'{self.author}: {self.text[:30]}'

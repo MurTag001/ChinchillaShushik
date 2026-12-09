@@ -1,0 +1,25 @@
+<div class="comment-thread" id="comment-{{ comment.pk }}">
+    <div class="comment-item">
+        <div class="comment-header">
+            <a href="{% url 'users:public_profile' comment.author.username %}" class="comment-author">
+                {{ comment.author.first_name|default:comment.author.username }}
+            </a>
+            <time class="comment-date js-local-time" datetime="{{ comment.created_at|date:'c' }}">
+                {{ comment.created_at|date:"d.m.Y в H:i" }}
+            </time>
+        </div>
+        <p class="comment-text">{{ comment.text }}</p>
+        
+        {% if user.is_authenticated %}
+            <button type="button" class="btn-reply js-reply-btn" data-comment-id="{{ comment.pk }}">
+                Ответить
+            </button>
+        {% endif %}
+    </div>
+
+    <div class="comment-replies" id="replies-{{ comment.pk }}">
+        {% for reply in comment.children %}
+            {% include "gallery/includes/_comment_item.html" with comment=reply %}
+        {% endfor %}
+    </div>
+</div>

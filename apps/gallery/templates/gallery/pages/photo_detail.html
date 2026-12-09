@@ -53,6 +53,23 @@
                 <p><strong>Дата загрузки:</strong> {{ photo.uploaded_at|date:"d.m.Y в H:i" }}</p>
             </div>
 
+            <div class="photo-like-box">
+                {% if user.is_authenticated %}
+                    <button type="button" 
+                            id="btn-like" 
+                            class="btn-like {% if is_liked %}is-liked{% endif %}"
+                            data-url="{% url 'gallery:photo_like' photo.pk %}"
+                            data-csrf="{{ csrf_token }}">
+                        <span id="like-icon">{% if is_liked %}❤️{% else %}🤍{% endif %}</span>
+                        <span id="likes-count">{{ photo.likes.count }}</span>
+                    </button>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="btn-like" title="Войдите, чтобы поставить лайк">
+                        🤍 <span>{{ photo.likes.count }}</span>
+                    </a>
+                {% endif %}
+            </div>
+
             {% if is_author %}
                 <form action="{% url 'gallery:photo_delete' photo.pk %}" method="post" class="delete-photo-form" onsubmit="return confirm('Вы уверены, что хотите удалить эту фотографию?');">
                     {% csrf_token %}
@@ -63,11 +80,39 @@
             {% endif %}
         </div>
     </div>
+
+    <div class="comments-section" data-is-auth="{% if user.is_authenticated %}true{% else %}false{% endif %}">
+        <h3>Комментарии (<span id="comments-count">{{ total_comments }}</span>)</h3>
+
+        {% if user.is_authenticated %}
+            <form id="comment-form" 
+                class="comment-form" 
+                data-url="{% url 'gallery:photo_comment' photo.pk %}" 
+                data-csrf="{{ csrf_token }}">
+                <textarea id="comment-input" rows="3" placeholder="Напишите комментарий..." required></textarea>
+                <button type="submit" class="btn-comment-submit">Отправить</button>
+            </form>
+        {% else %}
+            <p class="auth-prompt"><a href="{% url 'users:login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+        {% endif %}
+
+        <div id="comments-list" class="comments-list">
+            {% for comment in comments %}
+                {% include "gallery/includes/_comment_item.html" with comment=comment %}
+            {% empty %}
+                <p id="no-comments-msg" class="no-comments">Комментариев пока нет. Будьте первым!</p>
+            {% endfor %}
+        </div>
+    </div>
+
 </div>
 {% endblock page_content %}
 
 {% block scripts %}
     {% if is_author %}
         <script src="{% static 'gallery/js/photo_detail.js' %}"></script>
+    {% endif %}
+    {% if user.is_authenticated %}
+        <script type="module" src="{% static 'gallery/js/photo_comments.js' %}"></script>
     {% endif %}
 {% endblock scripts %}

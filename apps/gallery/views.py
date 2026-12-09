@@ -16,7 +16,7 @@ from django.views.generic import (
     DeleteView,
     UpdateView,
 )
-from .models import Album, Photo
+from .models import Album, Photo, Comment
 from .forms import (
     AlbumForm,
     PhotoForm,
@@ -229,9 +229,26 @@ class PhotoDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['is_author'] = (
-            self.request.user.is_authenticated and self.request.user == self.object.album.author
-        )
+        user = self.request.user
+        context['is_author'] = user.is_authenticated and self.request.user == self.object.album.author
+        context['is_liked'] = user.is_authenticated and self.object.likes.filter(pk=user.pk).exists()
+
+        all_comments = list(self.object.comments.select_related('author'))
+        comment_map = {c.pk: c for c in all_comments}
+        root_comments = []
+
+        for comment in all_comments:
+            comment.children = []
+
+        for comment in all_comments:
+            if comment.parent_id and comment.parent_id in comment_map:
+                comment_map[comment.parent_id].children.append(comment)
+            else:
+                root_comments.append(comment)
+
+        context['comments'] = root_comments
+        context['total_comments'] = len(all_comments)
+        
         return context
 
 
@@ -261,6 +278,64 @@ class PhotoUpdateTitleView(LoginRequiredMixin, View):
             return JsonResponse({
                 'status': 'ok',
                 'title': photo.title or 'Без названия',
+            })
+        except json.JSONDecodeError:
+            return JsonResponse({'error': 'Некорректные данные'}, status=400)
+
+
+class PhotoLikeToggleView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        if photo.album.is_private and photo.album.author != request.user:
+            return JsonResponse({'error': 'Доступ запрещён'}, status=403)
+
+        if photo.likes.filter(pk=request.user.pk).exists():
+            photo.likes.remove(request.user)
+            liked = False
+        else:
+            photo.likes.add(request.user)
+            liked = True
+
+        return JsonResponse({
+            'status': 'ok',
+            'liked': liked,
+            'likes_count': photo.likes.count()
+        })
+
+
+class CommentCreateView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        if photo.album.is_private and photo.album.author != request.user:
+            return JsonResponse({'error': 'Доступ запрещён'}, status=403)
+
+        try:
+            data = json.loads(request.body)
+            text = data.get('text', '').strip()
+            parent_id = data.get('parent_id')
+
+            if not text:
+                return JsonResponse({'error': 'Комментарий не может быть пустым'}, status=400)
+
+            parent = None
+            if parent_id:
+                parent = get_object_or_404(Comment, pk=parent_id, photo=photo)
+
+            comment = Comment.objects.create(
+                photo=photo,
+                author=request.user,
+                parent=parent,
+                text=text
+            )
+            author_name = request.user.first_name or request.user.username
+            return JsonResponse({
+                'status': 'ok',
+                'id': comment.pk,
+                'parent_id': comment.parent_id,
+                'author': author_name,
+                'author_url': reverse('users:public_profile', kwargs={'username': request.user.username}),
+                'text': comment.text,
+                'created_at': comment.created_at.isoformat(),
             })
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Некорректные данные'}, status=400)
