@@ -26,4 +26,11 @@
         {% include "gallery/includes/_album_grid.html" %}
     </div>
     
+    <div id="infinite-scroll-sentinel"
+     class="scroll-sentinel"
+     data-has-next="{{ page_obj.has_next|yesno:'true,false' }}"
+     data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
+    <span class="scroll-loader" hidden>Загрузка...</span>
+    </div>
+
 {% endblock page_content %}

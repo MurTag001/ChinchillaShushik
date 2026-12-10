@@ -98,5 +98,12 @@
         {% include "gallery/includes/_photo_grid.html" %}
     </div>
 
+    <div id="infinite-scroll-sentinel"
+     class="scroll-sentinel"
+     data-has-next="{{ page_obj.has_next|yesno:'true,false' }}"
+     data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
+    <span class="scroll-loader" hidden>Загрузка...</span>
+    </div>
+
 <script type="module" src="{% static 'gallery/js/bulk_delete.js' %}"></script>
 {% endblock page_content %}

@@ -27,7 +27,12 @@
 
   {% include "gallery/includes/footer.html" %}
   {% block scripts %}{% endblock scripts %}
-  
+
+<button type="button" id="btn-scroll-top" class="btn-scroll-top" title="Наверх" aria-label="Наверх" hidden>
+    ↑
+</button>
+<script src="{% static 'js/scroll-tools.js' %}"></script>
+
 </body>
 
 </html>

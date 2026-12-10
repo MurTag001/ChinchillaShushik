@@ -1,0 +1,43 @@
+.btn-scroll-top[hidden],
+.scroll-loader[hidden] {
+    display: none !important;
+}
+
+.btn-scroll-top {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #2e6f27;
+    color: #ffffff;
+    border: 2px solid #edf7ed;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(31, 58, 82, 0.25);
+    z-index: 900;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-scroll-top:hover {
+    background-color: #23561e;
+    transform: translateY(-3px);
+}
+
+.scroll-sentinel {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.scroll-loader {
+    display: inline-block;
+    padding: 6px 16px;
+    background-color: #edf7ed;
+    color: #2e6f27;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
