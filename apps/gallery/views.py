@@ -1,7 +1,8 @@
 import json
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q
+from django.db.models import Q, Count, OuterRef, Subquery, IntegerField
+from django.db.models.functions import Coalesce
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
@@ -29,6 +30,20 @@ def is_ajax_request(request):
     return request.headers.get('x-requested-with') == 'XMLHttpRequest'
 
 
+def annotate_albums(queryset):
+    likes_subquery = (
+        Photo.likes.through.objects.filter(photo__album=OuterRef('pk'))
+        .values('photo__album')
+        .annotate(cnt=Count('pk'))
+        .values('cnt')
+    )
+    return queryset.annotate(
+        photos_count=Count('photos', distinct=True),
+        likes_count=Coalesce(Subquery(likes_subquery, output_field=IntegerField()), 0),
+        comments_count=Count('photos__comments', distinct=True),
+    )
+
+
 class HomePageView(TemplateView):
     template_name = 'gallery/pages/index.html'
 
@@ -39,9 +54,9 @@ class AlbumListView(ListView):
     context_object_name = 'albums'
 
     def get_queryset(self):
-        queryset = Album.objects.filter(
-            is_private=False
-        ).select_related('author')
+        queryset = annotate_albums(
+            Album.objects.filter(is_private=False).select_related('author')
+        )
         self.filter_form = AlbumSearchForm(self.request.GET or None)
 
         if self.filter_form.is_valid():
@@ -62,10 +77,13 @@ class AlbumListView(ListView):
                 'oldest': ('created_at', 'pk'),
                 'title_asc': ('title', '-created_at'),
                 'title_desc': ('-title', '-created_at'),
+                'popular': ('-likes_count', '-comments_count', '-created_at'),
             }
             queryset = queryset.order_by(
                 *ordering.get(sort, ordering['newest'])
             )
+        else:
+            queryset = queryset.order_by('-created_at', '-pk')
 
         return queryset
 
@@ -103,7 +121,11 @@ class AlbumDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         self.filter_form = PhotoSearchForm(self.request.GET or None)
-        photos = self.object.photos.all()
+
+        photos = self.object.photos.annotate(
+            likes_count=Count('likes', distinct=True),
+            comments_count=Count('comments', distinct=True),
+        )
 
         if self.filter_form.is_valid():
             query = self.filter_form.cleaned_data.get('q', '').strip()
@@ -117,6 +139,7 @@ class AlbumDetailView(DetailView):
                 'oldest': ('uploaded_at', 'pk'),
                 'title_asc': ('title', '-uploaded_at'),
                 'title_desc': ('-title', '-uploaded_at'),
+                'popular': ('-likes_count', '-comments_count', '-uploaded_at'),
             }
             photos = photos.order_by(
                 *ordering.get(sort, ordering['newest'])
@@ -336,6 +359,8 @@ class CommentCreateView(LoginRequiredMixin, View):
                 'author_url': reverse('users:public_profile', kwargs={'username': request.user.username}),
                 'text': comment.text,
                 'created_at': comment.created_at.isoformat(),
+                'edit_url': reverse('gallery:comment_edit', args=[comment.id]),
+                'delete_url': reverse('gallery:comment_delete', args=[comment.id]),
             })
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Некорректные данные'}, status=400)

@@ -38,10 +38,17 @@
   margin-top: 20px;
 }
 .photo-card {
+  display: block;
   background: #fff;
   border-radius: 8px;
   overflow: hidden;
+  text-decoration: none;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.photo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 .photo-card img {
   width: 100%;
@@ -49,75 +56,107 @@
   object-fit: cover;
   display: block;
 }
-.caption {
-  padding: 10px;
-  font-size: 14px;
-  color: #333;
-  margin: 0;
-}
 .album-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .inline-form {
-    margin: 0;
+  margin: 0;
 }
 .btn-edit-album {
-    padding: 10px 16px;
-    background-color: #edf7ed;
-    color: #2e6f27;
-    border: 1px solid #2e6f27;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 15px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  padding: 10px 16px;
+  background-color: #edf7ed;
+  color: #2e6f27;
+  border: 1px solid #2e6f27;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn-edit-album:hover {
-    background-color: #2e6f27;
-    color: #ffffff;
+  background-color: #2e6f27;
+  color: #ffffff;
 }
 .btn-delete-album {
-    padding: 10px 16px;
-    background-color: #fee2e2;
-    color: #dc2626;
-    border: 1px solid #fca5a5;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  padding: 10px 16px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn-delete-album:hover {
-    background-color: #dc2626;
-    color: #ffffff;
-    border-color: #dc2626;
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
 }
 .album-author {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 6px 0 10px;
-    font-size: 14px;
-    color: #555555;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: #555555;
 }
 .author-mini-avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid #2e6f27;
-    background-color: #ffffff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #2e6f27;
+  background-color: #ffffff;
 }
 .author-link {
-    color: #2e6f27;
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s ease;
+  color: #2e6f27;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 .author-link:hover {
-    color: #23561e;
-    text-decoration: underline;
+  color: #23561e;
+  text-decoration: underline;
+}
+
+.photo-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+}
+
+.photo-card-title {
+  color: #1f3a52;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.photo-card-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background-color: #f7faf6;
+  border: 1px solid #e6efe6;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f3a52;
 }

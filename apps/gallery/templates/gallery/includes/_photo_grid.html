@@ -1,14 +1,20 @@
 <div class="grid">
-  {% for photo in photos %}
-  <div class="photo-card">
-    <a href="{% url 'gallery:photo_detail' photo.pk %}">
-      <img src="{{ photo.image.url }}" alt="{{ photo.title }}"/>
-    </a>
-    {% if photo.title %}
-    <p class="caption">{{ photo.title }}</p>
-    {% endif %}
-  </div>
-  {% empty %}
-  <p class="gallery-empty">Фотографии по вашему запросу не найдены.</p>
-  {% endfor %}
+    {% for photo in photos %}
+        <a href="{% url 'gallery:photo_detail' photo.pk %}" class="photo-card">
+            <img src="{{ photo.image.url }}" alt="{{ photo.title }}" loading="lazy">
+            <div class="photo-card-footer">
+                <span class="photo-card-title">{{ photo.title }}</span>
+                <div class="photo-card-stats">
+                    <span class="stat-badge" title="Лайки">
+                        ❤️ {{ photo.likes_count|default:photo.likes.count }}
+                    </span>
+                    <span class="stat-badge" title="Комментарии">
+                        💬 {{ photo.comments_count|default:photo.comments.count }}
+                    </span>
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <p class="gallery-empty">В этом альбоме пока нет фотографий.</p>
+    {% endfor %}
 </div>

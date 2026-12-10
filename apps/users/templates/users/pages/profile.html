@@ -3,6 +3,7 @@
 
 {% block styles %}
     <link rel="stylesheet" href="{% static 'users/css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'gallery/css/pages/album_list.css' %}">
 {% endblock styles %}
 
 {% block page_content %}
@@ -44,24 +45,11 @@
         <h3 class="profile-albums-title">Мои альбомы ({{ user_albums.count }})</h3>
         
         <div class="profile-albums-grid">
-            {% for album in user_albums %}
-                <a href="{% url 'gallery:album_detail' album.pk %}" class="album-card">
-                    {% if album.cover %}
-                        <img src="{{ album.cover.url }}" alt="{{ album.title }}" class="album-card-cover">
-                    {% else %}
-                        <div class="album-card-placeholder">Нет обложки</div>
-                    {% endif %}
-                    <div class="album-card-info">
-                        <h4>
-                            {% if album.is_private %}<span title="Приватный альбом">🔒</span> {% endif %}
-                            {{ album.title }}
-                        </h4>
-                        <p>Фотографий: {{ album.photos.count }}</p>
-                    </div>
-                </a>
-            {% empty %}
-                <p class="profile-detail-text">У вас пока нет созданных альбомов.</p>
-            {% endfor %}
+            {% if user_albums %}
+                {% include 'gallery/includes/_album_grid.html' with albums=user_albums %}
+            {% else %}
+                <p class="gallery-empty">У вас пока нет созданных альбомов.</p>
+            {% endif %}
         </div>
 
     </section>

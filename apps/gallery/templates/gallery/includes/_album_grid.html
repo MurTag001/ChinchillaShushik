@@ -7,12 +7,16 @@
     <div class="placeholder">Нет обложки</div>
     {% endif %}
     <div class="info">
-      <h3>{{ album.title }}</h3>
+      <h3>{% if album.is_private %}🔒 {% endif %}{{ album.title }}</h3>
       <div class="album-card-footer">
-        <span>Фотографий: {{ album.photos.count }}</span>
+        <div class="album-card-stats">
+          <span title="Фотографии">📷 {{ album.photos_count|default:album.photos.count }}</span>
+          <span title="Лайки">❤️ {{ album.likes_count|default:0 }}</span>
+          <span title="Комментарии">💬 {{ album.comments_count|default:0 }}</span>
+        </div>
         {% if album.author %}
         <span class="album-card-author">
-          Автор: {{ album.author.first_name|default:album.author.username}}
+          Автор: {{ album.author.first_name|default:album.author.username }}
         </span>
         {% endif %}
       </div>

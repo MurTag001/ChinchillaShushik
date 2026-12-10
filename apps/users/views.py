@@ -1,10 +1,31 @@
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
+from django.db.models import Count, OuterRef, Subquery, IntegerField
+from django.db.models.functions import Coalesce
 from django.urls import reverse_lazy
 from django.views.generic import DetailView, UpdateView, CreateView
+from gallery.models import Photo
 from .forms import UserProfileForm, UserRegisterForm, UserLoginForm
 from .models import User
+
+
+def annotate_albums(queryset):
+    likes_subquery = (
+        Photo.likes.through.objects.filter(photo__album=OuterRef('pk'))
+        .values('photo__album')
+        .annotate(cnt=Count('pk'))
+        .values('cnt')
+    )
+    return (
+        queryset.select_related('author')
+        .annotate(
+            photos_count=Count('photos', distinct=True),
+            likes_count=Coalesce(Subquery(likes_subquery, output_field=IntegerField()), 0),
+            comments_count=Count('photos__comments', distinct=True),
+        )
+        .order_by('-created_at', '-pk')
+    )
 
 
 class RegisterView(CreateView):
@@ -35,8 +56,9 @@ class ProfileDetailView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['user_albums'] = self.request.user.albums.all()
+        context['user_albums'] = annotate_albums(self.request.user.albums.all())
         return context
+
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = User
@@ -46,6 +68,7 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
 
 class PublicProfileView(DetailView):
     model = User
@@ -59,5 +82,5 @@ class PublicProfileView(DetailView):
         albums = self.object.albums.all()
         if self.request.user != self.object:
             albums = albums.filter(is_private=False)
-        context['user_albums'] = albums
+        context['user_albums'] = annotate_albums(albums)
         return context
