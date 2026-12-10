@@ -254,14 +254,28 @@
     border: 1px solid #e6efe6;
     border-radius: 10px;
     padding: 12px 16px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.comment-item--removing {
+    opacity: 0;
+    transform: translateY(-4px);
 }
 
 .comment-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin-bottom: 6px;
     font-size: 13px;
+}
+
+.comment-author-info {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .comment-author {
@@ -278,7 +292,41 @@
     color: #888888;
 }
 
-.comment-text {
+.comment-edited-badge {
+    font-size: 12px;
+    color: #5c768d;
+    font-style: italic;
+}
+
+.comment-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.comment-action-btn {
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    font-size: 12px;
+    color: #5c768d;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.comment-action-btn:hover {
+    background-color: #edf7ed;
+    color: #2e6f27;
+}
+
+.comment-action-btn--danger:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.comment-text,
+.comment-body {
     margin: 0;
     color: #333333;
     font-size: 14px;
@@ -286,7 +334,35 @@
     word-break: break-word;
 }
 
-.btn-reply {
+.comment-edit-form {
+    margin-top: 8px;
+}
+
+.comment-edit-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #2e6f27;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1f3a52;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+.comment-edit-textarea:focus {
+    outline: none;
+}
+
+.comment-edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-reply,
+.comment-reply-btn {
     background: none;
     border: none;
     padding: 0;
@@ -297,7 +373,8 @@
     cursor: pointer;
 }
 
-.btn-reply:hover {
+.btn-reply:hover,
+.comment-reply-btn:hover {
     text-decoration: underline;
 }
 
@@ -350,4 +427,12 @@
 .auth-prompt a {
     color: #2e6f27;
     font-weight: 600;
+}
+
+.comment-edited-badge[hidden],
+.comment-edit-form[hidden],
+.comment-text[hidden],
+.comment-action-btn[hidden],
+.btn-reply[hidden] {
+    display: none !important;
 }

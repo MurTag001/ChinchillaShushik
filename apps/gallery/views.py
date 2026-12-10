@@ -339,3 +339,73 @@ class CommentCreateView(LoginRequiredMixin, View):
             })
         except json.JSONDecodeError:
             return JsonResponse({'error': 'Некорректные данные'}, status=400)
+
+
+class CommentUpdateView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        comment = get_object_or_404(Comment, pk=pk)
+
+        if comment.author != request.user:
+            return JsonResponse(
+                {'status': 'error', 'message': 'Нет прав на редактирование.'},
+                status=403,
+            )
+
+        try:
+            data = json.loads(request.body)
+            new_text = data.get('text', '').strip()
+        except json.JSONDecodeError:
+            new_text = request.POST.get('text', '').strip()
+
+        if not new_text:
+            return JsonResponse(
+                {'status': 'error', 'message': 'Текст не может быть пустым.'},
+                status=400,
+            )
+
+        if len(new_text) > 1000:
+            return JsonResponse(
+                {'status': 'error', 'message': 'Максимум 1000 символов.'},
+                status=400,
+            )
+
+        comment.text = new_text
+        comment.save(update_fields=['text', 'updated_at'])
+
+        return JsonResponse({
+            'status': 'ok',
+            'id': comment.id,
+            'parent_id': comment.parent_id,
+            'author': comment.author.first_name or comment.author.username,
+            'author_url': reverse('users:public_profile', args=[comment.author.username]),
+            'text': comment.text,
+            'is_edited': True,
+            'created_at': comment.created_at.isoformat(),
+            'edit_url': reverse('gallery:comment_edit', args=[comment.id]),
+            'delete_url': reverse('gallery:comment_delete', args=[comment.id]),
+        })
+
+
+class CommentDeleteView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        comment = get_object_or_404(
+            Comment.objects.select_related('photo__album'),
+            pk=pk,
+        )
+        photo = comment.photo
+        is_comment_author = comment.author == request.user
+        is_photo_owner = photo.album.author == request.user
+
+        if not (is_comment_author or is_photo_owner):
+            return JsonResponse(
+                {'status': 'error', 'message': 'Нет прав на удаление.'},
+                status=403,
+            )
+
+        comment.delete()
+        total_comments = photo.comments.count()
+
+        return JsonResponse({
+            'status': 'ok',
+            'total_comments': total_comments,
+        })

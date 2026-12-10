@@ -1,25 +1,64 @@
-<div class="comment-thread" id="comment-{{ comment.pk }}">
+<div class="comment-thread" id="comment-{{ comment.id }}">
     <div class="comment-item">
         <div class="comment-header">
-            <a href="{% url 'users:public_profile' comment.author.username %}" class="comment-author">
-                {{ comment.author.first_name|default:comment.author.username }}
-            </a>
-            <time class="comment-date js-local-time" datetime="{{ comment.created_at|date:'c' }}">
-                {{ comment.created_at|date:"d.m.Y в H:i" }}
-            </time>
+            <div class="comment-author-info">
+                <a href="{% url 'users:public_profile' comment.author.username %}" class="comment-author">
+                    {{ comment.author.first_name|default:comment.author.username }}
+                </a>
+                <time class="comment-date js-local-time" datetime="{{ comment.created_at|date:'c' }}">
+                    {{ comment.created_at|date:"d.m.Y H:i" }}
+                </time>
+                <span class="comment-edited-badge js-comment-edited" {% if not comment.is_edited %}hidden{% endif %}>
+                    (ред.)
+                </span>
+            </div>
+
+            {% if request.user.is_authenticated %}
+                <div class="comment-controls">
+                    {% if request.user == comment.author %}
+                        <button type="button"
+                                class="comment-action-btn js-comment-edit-btn"
+                                data-edit-url="{% url 'gallery:comment_edit' comment.id %}">
+                            Изменить
+                        </button>
+                    {% endif %}
+                    {% if request.user == comment.author or request.user == comment.photo.album.author %}
+                        <button type="button"
+                                class="comment-action-btn comment-action-btn--danger js-comment-delete-btn"
+                                data-delete-url="{% url 'gallery:comment_delete' comment.id %}">
+                            Удалить
+                        </button>
+                    {% endif %}
+                </div>
+            {% endif %}
         </div>
-        <p class="comment-text">{{ comment.text }}</p>
-        
-        {% if user.is_authenticated %}
-            <button type="button" class="btn-reply js-reply-btn" data-comment-id="{{ comment.pk }}">
+
+        <p class="comment-text js-comment-text">{{ comment.text }}</p>
+
+        {% if request.user == comment.author %}
+            <form class="comment-edit-form js-comment-edit-form"
+                  action="{% url 'gallery:comment_edit' comment.id %}"
+                  hidden>
+                <textarea name="text" class="comment-edit-textarea" rows="3" maxlength="1000" required>{{ comment.text }}</textarea>
+                <div class="comment-edit-actions">
+                    <button type="submit" class="btn-save-mini">Сохранить</button>
+                    <button type="button" class="btn-cancel-mini js-comment-edit-cancel">Отмена</button>
+                </div>
+            </form>
+        {% endif %}
+
+        {% if request.user.is_authenticated %}
+            <button type="button"
+                    class="btn-reply js-reply-btn"
+                    data-comment-id="{{ comment.id }}">
                 Ответить
             </button>
         {% endif %}
     </div>
 
-    <div class="comment-replies" id="replies-{{ comment.pk }}">
-        {% for reply in comment.children %}
-            {% include "gallery/includes/_comment_item.html" with comment=reply %}
+    <div class="comment-replies" id="replies-{{ comment.id }}">
+        {% for reply in comment.replies.all %}
+            {% include 'gallery/includes/_comment_item.html' with comment=reply %}
         {% endfor %}
     </div>
 </div>

@@ -17,4 +17,6 @@ urlpatterns = [
     path('photo/<int:pk>/update-title/', views.PhotoUpdateTitleView.as_view(), name='photo_update_title'),
     path('photo/<int:pk>/like/', views.PhotoLikeToggleView.as_view(), name='photo_like'),
     path('photo/<int:pk>/comment/', views.CommentCreateView.as_view(), name='photo_comment'),
+    path('comment/<int:pk>/edit/', views.CommentUpdateView.as_view(), name='comment_edit',),
+    path('comment/<int:pk>/delete/',views.CommentDeleteView.as_view(), name='comment_delete',),
 ]

@@ -112,13 +112,13 @@ class Comment(models.Model):
         Photo,
         on_delete=models.CASCADE,
         related_name='comments',
-        verbose_name='Фотография'
+        verbose_name='Фотография',
     )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='photo_comments',
-        verbose_name='Автор'
+        verbose_name='Автор',
     )
     parent = models.ForeignKey(
         'self',
@@ -126,7 +126,7 @@ class Comment(models.Model):
         null=True,
         blank=True,
         related_name='replies',
-        verbose_name='Родительский комментарий'
+        verbose_name='Родительский комментарий',
     )
     text = models.TextField(
         max_length=1000,
@@ -136,11 +136,19 @@ class Comment(models.Model):
         auto_now_add=True,
         verbose_name='Дата создания'
     )
+    updated_at = models.DateTimeField(
+         auto_now=True,
+         verbose_name='Дата изменения',
+    )
 
     class Meta:
         verbose_name = 'Комментарий'
         verbose_name_plural = 'Комментарии'
         ordering = ['created_at']
+
+    @property
+    def is_edited(self):
+        return (self.updated_at - self.created_at).total_seconds() > 1
 
     def __str__(self):
         return f'{self.author}: {self.text[:30]}'
