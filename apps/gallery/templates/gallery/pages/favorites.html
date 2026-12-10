@@ -1,0 +1,41 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Избранное{% endblock page_title %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'gallery/css/pages/album_list.css' %}">
+    <link rel="stylesheet" href="{% static 'gallery/css/pages/album_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'gallery/css/pages/favorites.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+    <div class="favorites-header">
+        <h1>Избранное</h1>
+
+        <div class="favorites-tabs" role="tablist">
+            <button type="button"
+                    class="favorites-tab-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-tab="albums">
+                📁 Альбомы <span class="tab-count">{{ albums|length }}</span>
+            </button>
+            <button type="button"
+                    class="favorites-tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="photos">
+                🖼️ Фотографии <span class="tab-count">{{ photos|length }}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="favorites-tab-panel is-active" id="tab-albums" role="tabpanel">
+        {% include 'gallery/includes/_album_grid.html' with albums=albums %}
+    </div>
+
+    <div class="favorites-tab-panel" id="tab-photos" role="tabpanel" hidden>
+        {% include 'gallery/includes/_photo_grid.html' with photos=photos %}
+    </div>
+{% endblock page_content %}

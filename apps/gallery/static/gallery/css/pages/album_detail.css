@@ -47,7 +47,8 @@
   text-decoration: underline;
 }
 
-.album-actions {
+.album-actions,
+.btn-favorite {
   display: flex;
   align-items: center;
   gap: 10px;

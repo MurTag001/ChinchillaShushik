@@ -1,0 +1,119 @@
+.btn-favorite {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: #f7faf6;
+    color: #1f3a52;
+    border: 1px solid #cfdcc9;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-favorite:hover,
+.btn-favorite.is-favorited {
+    background-color: #fef9c3;
+    border-color: #facc15;
+    color: #854d0e;
+}
+
+.album-actions .btn-favorite {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.btn-profile-favorites {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #edf7ed;
+    color: #2e6f27;
+    border: 1px solid #2e6f27;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-profile-favorites:hover {
+    background-color: #2e6f27;
+    color: #ffffff;
+}
+
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 10px 0 24px;
+}
+
+.favorites-header h1 {
+    margin: 0;
+    color: #1f3a52;
+}
+
+.favorites-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 5px;
+    background-color: #edf7ed;
+    border: 1px solid #c5dcc2;
+    border-radius: 12px;
+}
+
+.favorites-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #1f3a52;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorites-tab-btn:hover {
+    background-color: #f7faf6;
+    color: #2e6f27;
+}
+
+.favorites-tab-btn.is-active {
+    background-color: #2e6f27;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(46, 111, 39, 0.25);
+}
+
+.tab-count {
+    padding: 2px 8px;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #1f3a52;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.favorites-tab-btn.is-active .tab-count {
+    background-color: #ffffff;
+    color: #2e6f27;
+}
+
+.favorites-tab-panel[hidden] {
+    display: none !important;
+}

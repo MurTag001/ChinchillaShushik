@@ -32,6 +32,12 @@ class Album(models.Model):
         default=False,
         verbose_name='Приватный альбом'
     )
+    favorites = models.ManyToManyField(
+    settings.AUTH_USER_MODEL,
+    related_name='favorite_albums',
+    blank=True,
+    verbose_name='В избранном у пользователей',
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name='Дата создания'
@@ -86,6 +92,12 @@ class Photo(models.Model):
         related_name='liked_photos',
         blank=True,
         verbose_name='Лайки'
+    )
+    favorites = models.ManyToManyField(
+    settings.AUTH_USER_MODEL,
+    related_name='favorite_photos',
+    blank=True,
+    verbose_name='В избранном у пользователей',
     )
     uploaded_at = models.DateTimeField(
         auto_now_add=True,

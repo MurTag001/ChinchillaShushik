@@ -40,23 +40,28 @@
 
         {% if is_author %}
             <div class="album-actions">
-                <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">
-                    + Добавить фото
-                </a>
-                <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">
-                    Редактировать
-                </a>
-                {% if is_author and photos %}
+                {% if user.is_authenticated %}
                     <button type="button"
-                            class="btn-edit-album"
-                            id="btn-toggle-select-mode">
-                        Выбрать фото
+                            class="btn-favorite js-favorite-btn {% if is_favorited %}is-favorited{% endif %}"
+                            data-url="{% url 'gallery:album_favorite_toggle' album.pk %}">
+                        <span class="js-fav-icon">{% if is_favorited %}⭐{% else %}☆{% endif %}</span>
+                        <span class="js-fav-text">{% if is_favorited %}В избранном{% else %}В избранное{% endif %}</span>
                     </button>
                 {% endif %}
-                <form action="{% url 'gallery:album_delete' album.pk %}" method="post" class="inline-form" onsubmit="return confirm('Удалить альбом «{{ album.title }}» вместе со всеми фотографиями?');">
-                    {% csrf_token %}
-                    <button type="submit" class="btn-delete-album">Удалить</button>
-                </form>
+
+                {% if is_author %}
+                    <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">+ Добавить фото</a>
+                    <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">Редактировать</a>
+                    {% if photos %}
+                        <button type="button" class="btn-edit-album" id="btn-toggle-select-mode">
+                            Выбрать фото
+                        </button>
+                    {% endif %}
+                    <form method="post" action="{% url 'gallery:album_delete' album.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete-album">Удалить</button>
+                    </form>
+                {% endif %}
             </div>
         {% endif %}
 

@@ -131,6 +131,10 @@ class AlbumDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         self.filter_form = PhotoSearchForm(self.request.GET or None)
+        context['is_favorited'] = (
+            self.request.user.is_authenticated
+            and self.object.favorites.filter(pk=self.request.user.pk).exists()
+        )
 
         photos = self.object.photos.annotate(
             likes_count=Count('likes', distinct=True),
@@ -277,6 +281,7 @@ class PhotoDetailView(DetailView):
         user = self.request.user
         context['is_author'] = user.is_authenticated and self.request.user == self.object.album.author
         context['is_liked'] = user.is_authenticated and self.object.likes.filter(pk=user.pk).exists()
+        context['is_favorited'] = user.is_authenticated and self.object.favorites.filter(pk=user.pk).exists()
 
         all_comments = list(self.object.comments.select_related('author'))
         comment_map = {c.pk: c for c in all_comments}
@@ -492,3 +497,69 @@ class PhotoBulkDeleteView(LoginRequiredMixin, View):
             'deleted_count': deleted_count,
             'remaining_count': album.photos.count(),
         })
+
+
+class AlbumFavoriteToggleView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        album = get_object_or_404(Album, pk=pk)
+        if album.is_private and album.author != request.user:
+            return JsonResponse({'error': 'Доступ запрещён'}, status=403)
+
+        if album.favorites.filter(pk=request.user.pk).exists():
+            album.favorites.remove(request.user)
+            is_favorited = False
+        else:
+            album.favorites.add(request.user)
+            is_favorited = True
+
+        return JsonResponse({
+            'status': 'ok',
+            'is_favorited': is_favorited,
+            'favorites_count': album.favorites.count(),
+        })
+
+
+class PhotoFavoriteToggleView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        photo = get_object_or_404(Photo, pk=pk)
+        if photo.album.is_private and photo.album.author != request.user:
+            return JsonResponse({'error': 'Доступ запрещён'}, status=403)
+
+        if photo.favorites.filter(pk=request.user.pk).exists():
+            photo.favorites.remove(request.user)
+            is_favorited = False
+        else:
+            photo.favorites.add(request.user)
+            is_favorited = True
+
+        return JsonResponse({
+            'status': 'ok',
+            'is_favorited': is_favorited,
+            'favorites_count': photo.favorites.count(),
+        })
+
+
+class FavoriteListView(LoginRequiredMixin, TemplateView):
+    template_name = 'gallery/pages/favorites.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        fav_albums = user.favorite_albums.filter(
+            Q(is_private=False) | Q(author=user)
+        ).select_related('author')
+        context['albums'] = annotate_albums(fav_albums)
+
+        fav_photos = (
+            user.favorite_photos.filter(
+                Q(album__is_private=False) | Q(album__author=user)
+            )
+            .annotate(
+                likes_count=Count('likes', distinct=True),
+                comments_count=Count('comments', distinct=True),
+            )
+            .order_by('-uploaded_at', '-pk')
+        )
+        context['photos'] = fav_photos
+        return context

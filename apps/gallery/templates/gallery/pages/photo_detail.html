@@ -63,9 +63,17 @@
                         <span id="like-icon">{% if is_liked %}❤️{% else %}🤍{% endif %}</span>
                         <span id="likes-count">{{ photo.likes.count }}</span>
                     </button>
+
+                    <button type="button"
+                            class="btn-favorite js-favorite-btn {% if is_favorited %}is-favorited{% endif %}"
+                            data-url="{% url 'gallery:photo_favorite_toggle' photo.pk %}">
+                        <span class="js-fav-icon">{% if is_favorited %}⭐{% else %}☆{% endif %}</span>
+                        <span class="js-fav-text">{% if is_favorited %}В избранном{% else %}В избранное{% endif %}</span>
+                    </button>
                 {% else %}
-                    <a href="{% url 'users:login' %}" class="btn-like" title="Войдите, чтобы поставить лайк">
-                        🤍 <span>{{ photo.likes.count }}</span>
+                    <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn-like">
+                        <span>🤍</span>
+                        <span>{{ photo.likes.count }}</span>
                     </a>
                 {% endif %}
             </div>

@@ -26,6 +26,7 @@
 
                     <div class="dropdown-menu">
                         <a href="{% url 'users:profile' %}" class="dropdown-item">Мой профиль</a>
+                        <a href="{% url 'gallery:favorites' %}" class="dropdown-item">⭐ Избранное</a>
                         {% if user.is_staff %}
                             <a href="/admin/" class="dropdown-item dropdown-admin">Админка</a>
                         {% endif %}
