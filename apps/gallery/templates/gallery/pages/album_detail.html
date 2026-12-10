@@ -46,6 +46,13 @@
                 <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">
                     Редактировать
                 </a>
+                {% if is_author and photos %}
+                    <button type="button"
+                            class="btn-edit-album"
+                            id="btn-toggle-select-mode">
+                        Выбрать фото
+                    </button>
+                {% endif %}
                 <form action="{% url 'gallery:album_delete' album.pk %}" method="post" class="inline-form" onsubmit="return confirm('Удалить альбом «{{ album.title }}» вместе со всеми фотографиями?');">
                     {% csrf_token %}
                     <button type="submit" class="btn-delete-album">Удалить</button>
@@ -65,8 +72,31 @@
         <a href="{% url 'gallery:album_detail' album.pk %}" class="js-filter-reset">Сбросить</a>
     </form>
 
+    {% if is_author %}
+        <div class="bulk-actions-bar"
+            id="bulk-actions-bar"
+            data-delete-url="{% url 'gallery:photo_bulk_delete' album.pk %}"
+            hidden>
+            <div class="bulk-actions-info">
+                <span>Выбрано: <strong id="selected-photos-count">0</strong></span>
+                <button type="button" class="btn-select-all" id="btn-select-all">
+                    Выбрать все
+                </button>
+            </div>
+            <div class="bulk-actions-buttons">
+                <button type="button" class="btn-delete-album" id="btn-bulk-delete" disabled>
+                    Удалить выбранные
+                </button>
+                <button type="button" class="btn-cancel-select" id="btn-cancel-select">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    {% endif %}
+
     <div id="photo-results">
         {% include "gallery/includes/_photo_grid.html" %}
     </div>
 
+<script type="module" src="{% static 'gallery/js/bulk_delete.js' %}"></script>
 {% endblock page_content %}

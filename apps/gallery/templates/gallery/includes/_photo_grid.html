@@ -1,6 +1,11 @@
-<div class="grid">
+<div class="grid" id="photo-grid">
     {% for photo in photos %}
-        <a href="{% url 'gallery:photo_detail' photo.pk %}" class="photo-card">
+        <a href="{% url 'gallery:photo_detail' photo.pk %}"
+           class="photo-card"
+           data-photo-id="{{ photo.pk }}">
+            {% if is_author %}
+                <span class="photo-select-checkbox" aria-hidden="true">✓</span>
+            {% endif %}
             <img src="{{ photo.image.url }}" alt="{{ photo.title }}" loading="lazy">
             <div class="photo-card-footer">
                 <span class="photo-card-title">{{ photo.title }}</span>

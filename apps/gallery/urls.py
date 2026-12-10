@@ -12,6 +12,7 @@ urlpatterns = [
     path('album/<int:pk>/edit/', views.AlbumUpdateView.as_view(), name='album_update'),
     path('album/<int:pk>/delete/', views.AlbumDeleteView.as_view(), name='album_delete'),
     path('album/<int:pk>/add-photo/', views.PhotoCreateView.as_view(), name='photo_add'),
+    path('album/<int:pk>/photos/delete/', views.PhotoBulkDeleteView.as_view(), name='photo_bulk_delete',),
     path('photo/<int:pk>/', views.PhotoDetailView.as_view(), name='photo_detail'),
     path('photo/<int:pk>/delete/', views.PhotoDeleteView.as_view(), name='photo_delete'),
     path('photo/<int:pk>/update-title/', views.PhotoUpdateTitleView.as_view(), name='photo_update_title'),

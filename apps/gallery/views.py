@@ -434,3 +434,39 @@ class CommentDeleteView(LoginRequiredMixin, View):
             'status': 'ok',
             'total_comments': total_comments,
         })
+
+
+class PhotoBulkDeleteView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        album = get_object_or_404(Album, pk=pk)
+
+        if album.author != request.user:
+            return JsonResponse(
+                {'status': 'error', 'message': 'Нет прав на удаление фотографий из этого альбома.'},
+                status=403,
+            )
+
+        try:
+            data = json.loads(request.body)
+            photo_ids = data.get('photo_ids', [])
+        except json.JSONDecodeError:
+            return JsonResponse(
+                {'status': 'error', 'message': 'Некорректные данные.'},
+                status=400,
+            )
+
+        if not photo_ids or not isinstance(photo_ids, list):
+            return JsonResponse(
+                {'status': 'error', 'message': 'Не выбраны фотографии для удаления.'},
+                status=400,
+            )
+
+        photos_to_delete = Photo.objects.filter(album=album, pk__in=photo_ids)
+        deleted_count = photos_to_delete.count()
+        photos_to_delete.delete()
+
+        return JsonResponse({
+            'status': 'ok',
+            'deleted_count': deleted_count,
+            'remaining_count': album.photos.count(),
+        })
