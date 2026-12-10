@@ -1,6 +1,6 @@
 .site-footer {
     width: 100%;
-    min-height: 160px;
+    min-height: 100px;
     margin-top: 60px;
     background-repeat: repeat-x;
     background-position: bottom center;
@@ -9,12 +9,12 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 20px;
+    padding-bottom: 15px;
 }
 
 .footer-content p {
     margin: 0;
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 16px;
     font-weight: 600;
     background: rgba(0, 0, 0, 0.45);

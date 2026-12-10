@@ -9,12 +9,12 @@
 
 .album-header h1 {
   margin: 0 0 6px;
-  color: #1f3a52;
+  color: #354238;
 }
 
 .album-description {
   margin: 0;
-  color: #666666;
+  color: #687067;
 }
 
 .album-author {
@@ -23,7 +23,7 @@
   gap: 8px;
   margin: 6px 0 10px;
   font-size: 14px;
-  color: #555555;
+  color: #596258;
 }
 
 .author-mini-avatar {
@@ -31,19 +31,19 @@
   height: 24px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid #2e6f27;
-  background-color: #ffffff;
+  border: 1px solid #71866A;
+  background-color: #FFFFFF;
 }
 
 .author-link {
-  color: #2e6f27;
+  color: #71866A;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .author-link:hover {
-  color: #23561e;
+  color: #586F52;
   text-decoration: underline;
 }
 
@@ -61,8 +61,8 @@
 
 .btn-add-photo {
   padding: 10px 18px;
-  background-color: #2e6f27;
-  color: #ffffff;
+  background-color: #71866A;
+  color: #FFFFFF;
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
@@ -71,14 +71,14 @@
 }
 
 .btn-add-photo:hover {
-  background-color: #23561e;
+  background-color: #586F52;
 }
 
 .btn-edit-album {
   padding: 10px 16px;
-  background-color: #edf7ed;
-  color: #2e6f27;
-  border: 1px solid #2e6f27;
+  background-color: #E8EDE3;
+  color: #71866A;
+  border: 1px solid #71866A;
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
@@ -88,8 +88,8 @@
 }
 
 .btn-edit-album:hover {
-  background-color: #2e6f27;
-  color: #ffffff;
+  background-color: #71866A;
+  color: #FFFFFF;
 }
 
 .btn-delete-album {
@@ -106,7 +106,7 @@
 
 .btn-delete-album:hover {
   background-color: #dc2626;
-  color: #ffffff;
+  color: #FFFFFF;
   border-color: #dc2626;
 }
 
@@ -122,10 +122,10 @@
   gap: 12px;
   padding: 12px 16px;
   margin: 16px 0;
-  background-color: #edf7ed;
-  border: 1px solid #c5dcc2;
+  background-color: #E8EDE3;
+  border: 1px solid #C9D4C2;
   border-radius: 10px;
-  color: #1f3a52;
+  color: #354238;
 }
 
 .bulk-actions-info,
@@ -138,9 +138,9 @@
 .btn-select-all,
 .btn-cancel-select {
   padding: 8px 14px;
-  background-color: #ffffff;
-  color: #1f3a52;
-  border: 1px solid #c5dcc2;
+  background-color: #FFFFFF;
+  color: #354238;
+  border: 1px solid #C9D4C2;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -150,7 +150,7 @@
 
 .btn-select-all:hover,
 .btn-cancel-select:hover {
-  background-color: #f7faf6;
+  background-color: #F5F6F0;
 }
 
 #btn-bulk-delete:disabled {
@@ -168,7 +168,7 @@
 .photo-card {
   position: relative;
   display: block;
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 8px;
   overflow: hidden;
   text-decoration: none;
@@ -197,7 +197,7 @@
   height: 26px;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.9);
-  border: 2px solid #2e6f27;
+  border: 2px solid #71866A;
   color: transparent;
   font-size: 15px;
   font-weight: 700;
@@ -217,13 +217,13 @@
 }
 
 .photo-card.is-selected {
-  outline: 3px solid #2e6f27;
+  outline: 3px solid #71866A;
   outline-offset: -3px;
 }
 
 .photo-card.is-selected .photo-select-checkbox {
-  background-color: #2e6f27;
-  color: #ffffff;
+  background-color: #71866A;
+  color: #FFFFFF;
 }
 
 .photo-card-footer {
@@ -232,11 +232,11 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 .photo-card-title {
-  color: #1f3a52;
+  color: #354238;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -256,10 +256,10 @@
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  background-color: #f7faf6;
-  border: 1px solid #e6efe6;
+  background-color: #F5F6F0;
+  border: 1px solid #E1E7DC;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #1f3a52;
+  color: #354238;
 }

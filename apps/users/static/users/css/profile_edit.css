@@ -1,7 +1,7 @@
 .edit-profile-container {
     max-width: 500px;
     margin: 20px auto;
-    background: #ffffff;
+    background: #FFFFFF;
     padding: 25px 30px;
     border-radius: 14px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
@@ -10,7 +10,7 @@
 .back-to-profile {
     display: inline-block;
     margin-bottom: 15px;
-    color: #2e6f27;
+    color: #71866A;
     text-decoration: none;
     font-weight: 600;
     font-size: 15px;
@@ -22,7 +22,7 @@
 
 .edit-profile-container h2 {
     margin-top: 0;
-    color: #1f3a52;
+    color: #354238;
 }
 
 .edit-avatar-preview {
@@ -35,8 +35,8 @@
     height: 110px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #2e6f27;
-    background-color: #ffffff;
+    border: 3px solid #71866A;
+    background-color: #FFFFFF;
 }
 
 .profile-avatar-default {
@@ -44,9 +44,9 @@
     height: 110px;
     border-radius: 50%;
     object-fit: contain;
-    border: 3px solid #e0e0e0;
+    border: 3px solid #E5E7DE;
     padding: 10px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     box-sizing: border-box;
 }
 
@@ -58,14 +58,14 @@
     display: block;
     margin-bottom: 5px;
     font-weight: 600;
-    color: #1f3a52;
+    color: #354238;
 }
 
 .edit-profile-form input[type="text"],
 .edit-profile-form input[type="email"] {
     width: 100%;
     padding: 8px 12px;
-    border: 1px solid #cccccc;
+    border: 1px solid #D5D8CE;
     border-radius: 8px;
     font-size: 15px;
     box-sizing: border-box;
@@ -74,15 +74,15 @@
 .edit-profile-form .helptext {
     display: block;
     font-size: 12px;
-    color: #777777;
+    color: #7C8278;
     margin-top: 4px;
 }
 
 .btn-save-profile {
     width: 100%;
     padding: 12px;
-    background-color: #2e6f27;
-    color: #ffffff;
+    background-color: #71866A;
+    color: #FFFFFF;
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -93,5 +93,5 @@
 }
 
 .btn-save-profile:hover {
-    background-color: #23561e;
+    background-color: #586F52;
 }

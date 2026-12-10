@@ -4,7 +4,7 @@
 }
 
 .photo-detail-card {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 14px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     overflow: hidden;
@@ -48,7 +48,7 @@
 
 .title-display-block h2 {
     margin: 0;
-    color: #1f3a52;
+    color: #354238;
     font-size: 20px;
     word-break: break-word;
 }
@@ -66,13 +66,13 @@
 
 .btn-icon-edit:hover {
     opacity: 1;
-    background-color: #edf7ed;
+    background-color: #E8EDE3;
 }
 
 .title-edit-block input[type="text"] {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid #2e6f27;
+    border: 1px solid #71866A;
     border-radius: 8px;
     font-size: 16px;
     font-family: inherit;
@@ -97,26 +97,26 @@
 }
 
 .btn-save-mini {
-    background-color: #2e6f27;
-    color: #ffffff;
+    background-color: #71866A;
+    color: #FFFFFF;
 }
 
 .btn-save-mini:hover {
-    background-color: #23561e;
+    background-color: #586F52;
 }
 
 .btn-cancel-mini {
-    background-color: #eeeeee;
-    color: #333333;
+    background-color: #ECEDE6;
+    color: #354238;
 }
 
 .btn-cancel-mini:hover {
-    background-color: #e0e0e0;
+    background-color: #E5E7DE;
 }
 
 .photo-meta {
     flex-grow: 1;
-    color: #555555;
+    color: #596258;
     font-size: 14px;
 }
 
@@ -125,7 +125,7 @@
 }
 
 .photo-meta a {
-    color: #2e6f27;
+    color: #71866A;
     text-decoration: none;
     font-weight: 600;
 }
@@ -147,12 +147,12 @@
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: #f7faf6;
-    border: 1px solid #cfdcc9;
+    background: #F5F6F0;
+    border: 1px solid #D5DDD0;
     border-radius: 20px;
     font-size: 15px;
     font-weight: 600;
-    color: #1f3a52;
+    color: #354238;
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -168,7 +168,7 @@
 .delete-photo-form {
     margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px solid #eeeeee;
+    border-top: 1px solid #ECEDE6;
 }
 
 .btn-delete-photo {
@@ -186,12 +186,12 @@
 
 .btn-delete-photo:hover {
     background-color: #dc2626;
-    color: #ffffff;
+    color: #FFFFFF;
     border-color: #dc2626;
 }
 
 .comments-section {
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 14px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     padding: 25px;
@@ -200,7 +200,7 @@
 
 .comments-section h3 {
     margin: 0 0 18px;
-    color: #1f3a52;
+    color: #354238;
     font-size: 18px;
 }
 
@@ -211,7 +211,7 @@
 .comment-form textarea {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #cccccc;
+    border: 1px solid #D5D8CE;
     border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
@@ -222,13 +222,13 @@
 
 .comment-form textarea:focus {
     outline: none;
-    border-color: #2e6f27;
+    border-color: #71866A;
 }
 
 .btn-comment-submit {
     padding: 9px 18px;
-    background-color: #2e6f27;
-    color: #ffffff;
+    background-color: #71866A;
+    color: #FFFFFF;
     border: none;
     border-radius: 8px;
     font-size: 14px;
@@ -238,7 +238,7 @@
 }
 
 .btn-comment-submit:hover {
-    background-color: #23561e;
+    background-color: #586F52;
 }
 
 .comments-list {
@@ -254,8 +254,8 @@
 }
 
 .comment-item {
-    background: #f7faf6;
-    border: 1px solid #e6efe6;
+    background: #F5F6F0;
+    border: 1px solid #E1E7DC;
     border-radius: 10px;
     padding: 12px 16px;
     transition: opacity 0.25s ease, transform 0.25s ease;
@@ -283,7 +283,7 @@
 }
 
 .comment-author {
-    color: #2e6f27;
+    color: #71866A;
     font-weight: 600;
     text-decoration: none;
 }
@@ -293,12 +293,12 @@
 }
 
 .comment-date {
-    color: #888888;
+    color: #858B80;
 }
 
 .comment-edited-badge {
     font-size: 12px;
-    color: #5c768d;
+    color: #687568;
     font-style: italic;
 }
 
@@ -313,15 +313,15 @@
     border: none;
     padding: 2px 6px;
     font-size: 12px;
-    color: #5c768d;
+    color: #687568;
     cursor: pointer;
     border-radius: 6px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .comment-action-btn:hover {
-    background-color: #edf7ed;
-    color: #2e6f27;
+    background-color: #E8EDE3;
+    color: #71866A;
 }
 
 .comment-action-btn--danger:hover {
@@ -332,7 +332,7 @@
 .comment-text,
 .comment-body {
     margin: 0;
-    color: #333333;
+    color: #354238;
     font-size: 14px;
     white-space: pre-wrap;
     word-break: break-word;
@@ -345,10 +345,10 @@
 .comment-edit-textarea {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid #2e6f27;
+    border: 1px solid #71866A;
     border-radius: 8px;
-    background-color: #ffffff;
-    color: #1f3a52;
+    background-color: #FFFFFF;
+    color: #354238;
     font-family: inherit;
     font-size: 14px;
     resize: vertical;
@@ -371,7 +371,7 @@
     border: none;
     padding: 0;
     margin-top: 8px;
-    color: #2e6f27;
+    color: #71866A;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -385,15 +385,15 @@
 .comment-replies {
     margin-left: 24px;
     padding-left: 14px;
-    border-left: 2px solid #dce8d8;
+    border-left: 2px solid #DCE4D7;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
 .reply-form {
-    background: #ffffff;
-    border: 1px solid #cfdcc9;
+    background: #FFFFFF;
+    border: 1px solid #D5DDD0;
     border-radius: 10px;
     padding: 12px;
     margin-left: 24px;
@@ -402,7 +402,7 @@
 .reply-form textarea {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid #cccccc;
+    border: 1px solid #D5D8CE;
     border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
@@ -413,7 +413,7 @@
 
 .reply-form textarea:focus {
     outline: none;
-    border-color: #2e6f27;
+    border-color: #71866A;
 }
 
 .reply-form-actions {
@@ -423,13 +423,13 @@
 
 .no-comments,
 .auth-prompt {
-    color: #666666;
+    color: #687067;
     font-size: 14px;
     margin: 0;
 }
 
 .auth-prompt a {
-    color: #2e6f27;
+    color: #71866A;
     font-weight: 600;
 }
 

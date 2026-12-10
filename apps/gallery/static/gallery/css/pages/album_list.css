@@ -4,7 +4,7 @@
   gap: 20px;
 }
 .card {
-  background: #fff;
+  background: #FFFFFF;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
@@ -26,7 +26,7 @@
 .placeholder {
   width: 100%;
   height: 200px;
-  background: #e0e0e0;
+  background: #E5E7DE;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +37,7 @@
 }
 .info h3 {
   margin: 0 0 8px;
-  color: #1f3a52;
+  color: #354238;
 }
 .info p {
   margin: 0;
@@ -50,9 +50,9 @@
   gap: 8px;
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid #e6efe6;
+  border-top: 1px solid #E1E7DC;
   font-size: 13px;
-  color: #5c768d;
+  color: #687568;
 }
 
 .album-card-stats {
@@ -67,16 +67,16 @@
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  background-color: #f7faf6;
-  border: 1px solid #e6efe6;
+  background-color: #F5F6F0;
+  border: 1px solid #E1E7DC;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #1f3a52;
+  color: #354238;
 }
 
 .album-card-author {
-  color: #2e6f27;
+  color: #71866A;
   font-size: 13px;
   font-weight: 500;
 }

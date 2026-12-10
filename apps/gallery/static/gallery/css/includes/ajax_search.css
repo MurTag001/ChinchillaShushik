@@ -5,8 +5,8 @@
     gap: 10px;
     margin: 18px 0 24px;
     padding: 14px;
-    background: #f7faf6;
-    border: 1px solid #dce8d8;
+    background: #F5F6F0;
+    border: 1px solid #DCE4D7;
     border-radius: 10px;
     box-shadow: 0 2px 6px rgba(35, 86, 30, 0.06);
 }
@@ -22,9 +22,9 @@
     box-sizing: border-box;
     min-height: 42px;
     padding: 9px 12px;
-    color: #333;
-    background: #fff;
-    border: 1px solid #cfdcc9;
+    color: #354238;
+    background: #FFFFFF;
+    border: 1px solid #D5DDD0;
     border-radius: 8px;
     font: inherit;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -37,9 +37,9 @@
     box-sizing: border-box;
     min-height: 42px;
     padding: 9px 32px 9px 12px;
-    color: #333;
-    background: #fff;
-    border: 1px solid #cfdcc9;
+    color: #354238;
+    background: #FFFFFF;
+    border: 1px solid #D5DDD0;
     border-radius: 8px;
     font: inherit;
     cursor: pointer;
@@ -47,13 +47,13 @@
 }
 
 .gallery-filter-form input::placeholder {
-    color: #888;
+    color: #858B80;
 }
 
 .gallery-filter-form input:focus,
 .gallery-filter-form select:focus {
     outline: none;
-    border-color: #2e6f27;
+    border-color: #71866A;
     box-shadow: 0 0 0 3px rgba(46, 111, 39, 0.12);
 }
 
@@ -65,7 +65,7 @@
     align-items: center;
     justify-content: center;
     padding: 9px 16px;
-    border: 1px solid #2e6f27;
+    border: 1px solid #71866A;
     border-radius: 8px;
     font: inherit;
     font-weight: 600;
@@ -77,25 +77,25 @@
 }
 
 .gallery-filter-form button {
-    color: #fff;
-    background: #2e6f27;
+    color: #FFFFFF;
+    background: #71866A;
 }
 
 .gallery-filter-form button:hover {
-    background: #23561e;
-    border-color: #23561e;
+    background: #586F52;
+    border-color: #586F52;
     box-shadow: 0 3px 8px rgba(35, 86, 30, 0.16);
     transform: translateY(-1px);
 }
 
 .gallery-filter-form a {
-    color: #2e6f27;
-    background: #edf7ed;
+    color: #71866A;
+    background: #E8EDE3;
 }
 
 .gallery-filter-form a:hover {
-    color: #fff;
-    background: #2e6f27;
+    color: #FFFFFF;
+    background: #71866A;
 }
 
 #album-results,
@@ -118,7 +118,7 @@
     margin: 0;
     padding: 28px 18px;
     color: #666;
-    background: #f7faf6;
+    background: #F5F6F0;
     border: 1px dashed #cbdcc5;
     border-radius: 8px;
     text-align: center;

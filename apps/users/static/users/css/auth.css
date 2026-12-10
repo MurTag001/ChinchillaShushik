@@ -1,7 +1,7 @@
 .auth-container {
     max-width: 440px;
     margin: 30px auto;
-    background: #ffffff;
+    background: #FFFFFF;
     padding: 30px;
     border-radius: 14px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
@@ -10,7 +10,7 @@
 .auth-container h2 {
     margin-top: 0;
     margin-bottom: 20px;
-    color: #1f3a52;
+    color: #354238;
     text-align: center;
 }
 
@@ -22,7 +22,7 @@
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
-    color: #1f3a52;
+    color: #354238;
     font-size: 15px;
 }
 
@@ -31,7 +31,7 @@
 .auth-form input[type="password"] {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #cccccc;
+    border: 1px solid #D5D8CE;
     border-radius: 8px;
     font-size: 15px;
     box-sizing: border-box;
@@ -40,7 +40,7 @@
 .auth-form .helptext {
     display: block;
     font-size: 12px;
-    color: #777777;
+    color: #7C8278;
     margin-top: 4px;
 }
 
@@ -48,7 +48,7 @@
     padding-left: 18px;
     margin: 6px 0 0;
     font-size: 12px;
-    color: #777777;
+    color: #7C8278;
 }
 
 .auth-form .errorlist {
@@ -62,8 +62,8 @@
 .btn-auth-submit {
     width: 100%;
     padding: 12px;
-    background-color: #2e6f27;
-    color: #ffffff;
+    background-color: #71866A;
+    color: #FFFFFF;
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -74,18 +74,18 @@
 }
 
 .btn-auth-submit:hover {
-    background-color: #23561e;
+    background-color: #586F52;
 }
 
 .auth-switch {
     margin-top: 20px;
     text-align: center;
     font-size: 14px;
-    color: #666666;
+    color: #687067;
 }
 
 .auth-switch a {
-    color: #2e6f27;
+    color: #71866A;
     font-weight: 600;
     text-decoration: none;
 }
