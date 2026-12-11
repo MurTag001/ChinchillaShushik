@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '194.226.54.51', 'chinchillashushik.ru', 'www.chinchillashushik.ru']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '168.113.168.33', 'chinchillashushik.ru', 'www.chinchillashushik.ru']
 
 
 # Application definition
