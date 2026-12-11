@@ -1,9 +1,191 @@
 {% extends "gallery/base.html" %}
+{% load static %}
 
-{% block page_title %}
-  {{ block.super }}
-{% endblock page_title %}
+{% block page_title %}ChinchillaShushik — мир твоих историй{% endblock page_title %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'gallery/css/pages/home.css' %}?v=2">
+
+{% endblock styles %}
 
 {% block page_content %}
-  <h1>Главная страница</h1>
+<div class="home-page">
+    <div class="home-hero-stage">
+        <section class="home-hero">
+            <div class="home-hero-copy">
+                <div class="home-eyebrow">
+                    <span></span> Маленький мир больших эмоций
+                </div>
+                <h1>Добро пожаловать в мир <em>Шушика</em></h1>
+                <p class="home-lead">
+                    Место для вдохновения и ярких мгновений: изучайте авторские фотоальбомы и собирайте коллекцию любимых снимков.
+                </p>
+
+                <div class="home-hero-actions">
+                    <a href="{% url 'gallery:album_list' %}" class="home-button home-button-primary">
+                        Смотреть альбомы <span>↗</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users:profile' %}" class="home-button home-button-quiet">Мой профиль</a>
+                    {% else %}
+                        <a href="{% url 'users:login' %}" class="home-button home-button-quiet">Присоединиться</a>
+                    {% endif %}
+                </div>
+
+                <div class="home-quick-stats">
+                    <div>
+                        <strong>{{ albums_count }}</strong>
+                        <span>альбомов</span>
+                    </div>
+                    <i></i>
+                    <div>
+                        <strong>{{ photos_count }}</strong>
+                        <span>фотографий</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-hero-visual">
+                <span class="hero-decor hero-decor-one">✳</span>
+                <span class="hero-decor hero-decor-two">✦</span>
+
+                <div class="hero-image-frame">
+                    <img src="{% static 'images/shushik2.jpg' %}" alt="Пушистая шиншилла Шушик">
+                </div>
+
+                <div class="hero-photo-note">
+                    <div class="note-sparkle">✦</div>
+                    <div>
+                        <strong>Мгновения нежности</strong>
+                        <small>Собираем их вместе</small>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#discover" class="home-scroll-cue">
+                <span></span> Листайте вниз
+            </a>
+        </section>
+    </div>
+
+    <section id="discover" class="home-discover">
+            <div class="home-section-heading">
+                <div>
+                    <div class="home-eyebrow"><span></span> НАЧНИТЕ ЗДЕСЬ</div>
+                    <h2>Откройте свой мир</h2>
+                </div>
+                <p>Выберите настроение — и отправляйтесь за новыми любимыми фотографиями.</p>
+            </div>
+
+            <div class="home-feature-links">
+                <a href="{% url 'gallery:album_list' %}" class="home-feature-card">
+                    <div class="feature-icon">▧</div>
+                    <span class="feature-kicker">ВСЯ КОЛЛЕКЦИЯ</span>
+                    <strong>Фотоальбомы</strong>
+                    <span class="feature-description">Истории и моменты, собранные по альбомам.</span>
+                    <span class="feature-arrow">↗</span>
+                </a>
+
+                <a href="{% if best_photo %}{{ best_photo.get_absolute_url }}{% else %}#best-photo{% endif %}" class="home-feature-card best-feature">
+                    <div class="feature-icon">♡</div>
+                    <span class="feature-kicker">ВЫБОР СООБЩЕСТВА</span>
+                    <strong>Лучшее фото</strong>
+                    <span class="feature-description">Кадр, который собрал больше всего лайков.</span>
+                    <span class="feature-arrow">↗</span>
+                </a>
+
+                <a href="{% if random_photo %}{{ random_photo.get_absolute_url }}{% else %}#random-photo{% endif %}" class="home-feature-card random-feature">
+                    <div class="feature-icon">✧</div>
+                    <span class="feature-kicker">СЛУЧАЙНОЕ ОТКРЫТИЕ</span>
+                    <strong>Удиви меня</strong>
+                    <span class="feature-description">Случайная фотография для хорошего настроения.</span>
+                    <span class="feature-arrow">↗</span>
+                </a>
+            </div>
+
+            {% if best_photo or random_photo %}
+            <div class="home-photo-showcase">
+                {% if best_photo %}
+                <div id="best-photo" class="showcase-card">
+                    <div class="showcase-image">
+                        <a href="{{ best_photo.get_absolute_url }}">
+                            <img src="{{ best_photo.image.url }}" alt="{{ best_photo.title|default:'Лучшее фото' }}">
+                        </a>
+                        <span class="showcase-label">♡ Фото дня</span>
+                    </div>
+                    <div class="showcase-copy">
+                        <div>
+                            <span class="feature-kicker">ВЫБОР СООБЩЕСТВА</span>
+                            <h3>{{ best_photo.title|default:'Самый любимый кадр' }}</h3>
+                            <p>Альбом: {{ best_photo.album.title }}</p>
+                        </div>
+                        <a href="{{ best_photo.get_absolute_url }}" title="Перейти к фотографии">↗</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if random_photo %}
+                <div id="random-photo" class="showcase-card" data-photo-id="{{ random_photo.id }}" data-api-url="{% url 'gallery:random_photo_api' %}">
+                    <div class="showcase-image">
+                        <a id="random-photo-link" href="{{ random_photo.get_absolute_url }}">
+                            <img id="random-photo-img" src="{{ random_photo.image.url }}" alt="{{ random_photo.title|default:'Случайное фото' }}">
+                        </a>
+                        <span class="showcase-label">✧ Случайный кадр</span>
+                    </div>
+                    <div class="showcase-copy">
+                        <div>
+                            <span class="feature-kicker">МАЛЕНЬКОЕ ОТКРЫТИЕ</span>
+                            <h3 id="random-photo-title">{{ random_photo.title|default:'Сюрприз из галереи' }}</h3>
+                            <p id="random-photo-album">Альбом: {{ random_photo.album.title }}</p>
+                        </div>
+                        <a href="#" id="refresh-random-btn" title="Показать другое фото">↻</a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </section>
+
+        {% if featured_albums %}
+        <section class="home-albums-section">
+            <div class="home-section-heading">
+                <div>
+                    <div class="home-eyebrow"><span></span> СВЕЖИЕ ИСТОРИИ</div>
+                    <h2>Новые альбомы</h2>
+                </div>
+                <a href="{% url 'gallery:album_list' %}" class="home-text-link">Все альбомы <span>→</span></a>
+            </div>
+
+            <div class="home-album-grid">
+                {% for album in featured_albums %}
+                <a href="{{ album.get_absolute_url }}" class="home-album-card">
+                    {% if album.cover %}
+                        <img src="{{ album.cover.url }}" alt="{{ album.title }}">
+                    {% else %}
+                        <div class="home-album-placeholder">✿</div>
+                    {% endif %}
+                    <div>
+                        <strong>{{ album.title }}</strong>
+                        <span>{% if album.author %}{{ album.author.first_name|default:album.author.username }}{% else %}Галерея{% endif %}</span>
+                    </div>
+                    <b>↗</b>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="home-bottom-cta">
+            <span>✦</span>
+            <div>
+                <h2>У каждого кадра есть своя история</h2>
+                <p>Загляните в альбомы и найдите ту, что захочется сохранить.</p>
+            </div>
+            <a href="{% url 'gallery:album_list' %}">В галерею <span>↗</span></a>
+        </section>
+</div>
+
+
+<script src="{% static 'gallery/js/photo_random.js' %}"></script>
+
 {% endblock page_content %}

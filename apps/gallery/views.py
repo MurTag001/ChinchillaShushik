@@ -48,6 +48,56 @@ def annotate_albums(queryset):
 class HomePageView(TemplateView):
     template_name = 'gallery/pages/index.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        public_albums = Album.objects.filter(is_private=False).select_related('author')
+        public_photos = Photo.objects.filter(album__is_private=False).select_related('album', 'album__author')
+
+        context['best_photo'] = (
+            public_photos.annotate(likes_count=Count('likes', distinct=True))
+            .order_by('-likes_count', '-uploaded_at', '-pk')
+            .first()
+        )
+        context['random_photo'] = public_photos.order_by('?').first()
+        context['featured_albums'] = public_albums.order_by('-created_at', '-pk')[:3]
+        context['albums_count'] = public_albums.count()
+        context['photos_count'] = public_photos.count()
+
+        used_photo_ids = [
+            photo.pk
+            for photo in (context['best_photo'], context['random_photo'])
+            if photo is not None
+        ]
+
+        context['side_chinchillas'] = list(
+            public_photos
+            .exclude(pk__in=used_photo_ids)
+            .order_by('?')[:4]
+        )
+        return context
+
+
+class RandomPhotoAPIView(View):
+    def get(self, request, *args, **kwargs):
+        exclude_id = request.GET.get('exclude')
+        photos = Photo.objects.select_related('album').all()
+
+        if exclude_id and exclude_id.isdigit() and photos.count() > 1:
+            photos = photos.exclude(id=int(exclude_id))
+
+        photo = photos.order_by('?').first()
+
+        if not photo:
+            return JsonResponse({'error': 'Нет фотографий'}, status=404)
+
+        return JsonResponse({
+            'id': photo.id,
+            'image_url': photo.image.url,
+            'title': photo.title or 'Сюрприз из галереи',
+            'album_title': photo.album.title if photo.album else 'Без альбома',
+            'url': photo.get_absolute_url(),
+        })
+
 
 class AlbumListView(ListView):
     model = Album

@@ -3,6 +3,7 @@ from django.db import models
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
 from django.conf import settings
+from django.urls import reverse
 
 
 class Album(models.Model):
@@ -47,6 +48,9 @@ class Album(models.Model):
         verbose_name = 'Альбом'
         verbose_name_plural = 'Альбомы'
         ordering = ['-created_at']
+
+    def get_absolute_url(self):
+        return reverse('gallery:album_detail', kwargs={'pk': self.pk})
 
     def __str__(self):
         return self.title
@@ -108,6 +112,9 @@ class Photo(models.Model):
         verbose_name = 'Фотография'
         verbose_name_plural = 'Фотографии'
         ordering = ['-uploaded_at']
+
+    def get_absolute_url(self):
+        return reverse('gallery:photo_detail', kwargs={'pk': self.pk})
 
     def __str__(self):
         return self.title or f'Фото #{self.id} ({self.album.title})'
