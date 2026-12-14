@@ -3,7 +3,22 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import User
 
 
-class UserRegisterForm(UserCreationForm):
+RESERVED_USERNAMES = {'admin', 'administrator', 'register', 'login', 'logout', 'profile',
+                      'password-change', 'password-reset', 'settings', 'api', 'static', 'media',
+                      }
+
+
+class UsernameValidationMixin:
+    def clean_username(self):
+        username = self.cleaned_data.get('username', '').strip()
+        if username.lower() in RESERVED_USERNAMES:
+            raise forms.ValidationError(
+                'Этот логин зарезервирован системой. Пожалуйста, выберите другой.'
+            )
+        return username
+
+
+class UserRegisterForm(UsernameValidationMixin, UserCreationForm):
     email = forms.EmailField(
         required=True,
         label='Электронная почта',
@@ -30,7 +45,7 @@ class UserLoginForm(AuthenticationForm):
     )
 
 
-class UserProfileForm(forms.ModelForm):
+class UserProfileForm(UsernameValidationMixin, forms.ModelForm):
     class Meta:
         model = User
         fields = ['username', 'first_name', 'last_name', 'email', 'avatar']
