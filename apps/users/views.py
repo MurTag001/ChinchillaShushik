@@ -1,6 +1,6 @@
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordChangeDoneView
 from django.db.models import Count, OuterRef, Subquery, IntegerField
 from django.db.models.functions import Coalesce
 from django.urls import reverse_lazy
@@ -84,3 +84,12 @@ class PublicProfileView(DetailView):
             albums = albums.filter(is_private=False)
         context['user_albums'] = annotate_albums(albums)
         return context
+
+
+class UserPasswordChangeView(PasswordChangeView):
+    template_name = 'users/pages/password_change.html'
+    success_url = reverse_lazy('users:password_change_done')
+
+
+class UserPasswordChangeDoneView(PasswordChangeDoneView):
+    template_name = 'users/pages/password_change_done.html'
