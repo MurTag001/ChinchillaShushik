@@ -109,3 +109,70 @@
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 20px;
 }
+
+.profile-settings-menu {
+    position: relative;
+    width: 100%;
+}
+
+.btn-settings-toggle {
+    list-style: none;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #F3F4EE;
+    color: #354238;
+    border: 1px solid #D5D8CE;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.btn-settings-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.btn-settings-toggle:hover {
+    background-color: #E5E7DE;
+}
+
+.settings-dropdown {
+    margin-top: 8px;
+    background: #FFFFFF;
+    border: 1px solid #D5D8CE;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.settings-item {
+    padding: 10px 14px;
+    color: #354238;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.settings-item:hover {
+    background-color: #F7F8F5;
+}
+
+.settings-divider {
+    border: none;
+    border-top: 1px solid #E5E7DE;
+    margin: 0;
+}
+
+.settings-item-danger {
+    color: #dc2626;
+}
+
+.settings-item-danger:hover {
+    background-color: #FEF2F2;
+}

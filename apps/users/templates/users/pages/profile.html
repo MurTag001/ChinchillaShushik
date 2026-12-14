@@ -1,63 +1,65 @@
 {% extends 'gallery/base.html' %}
 {% load static %}
 
+{% block page_title %}{{ block.super }} | Профиль{% endblock page_title %}
+
 {% block styles %}
-    <link rel="stylesheet" href="{% static 'users/css/profile.css' %}">
+  <link rel="stylesheet" href="{% static 'users/css/profile.css' %}">
     <link rel="stylesheet" href="{% static 'gallery/css/pages/album_list.css' %}">
 {% endblock styles %}
 
 {% block page_content %}
-<a href="javascript:history.back()" class="back-link">&larr; Назад</a>
-<div class="profile-page">
+  <a href="javascript:history.back()" class="back-link">&larr; Назад</a>
+  <div class="profile-page">
     <aside class="profile-card">
-        {% if profile_user.avatar %}
-            <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
-        {% else %}
-            <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="profile-avatar-default">
+      {% if profile_user.avatar %}
+        <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+      {% else %}
+        <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="profile-avatar-default">
+      {% endif %}
+
+      <div class="profile-details">
+        <h2>
+          {% if profile_user.first_name or profile_user.last_name %}
+            {{ profile_user.first_name }} {{ profile_user.last_name }}
+          {% else %}
+            {{ profile_user.username }}
+          {% endif %}
+        </h2>
+        <p class="profile-detail-text">Логин: <strong>@{{ profile_user.username }}</strong></p>
+        {% if profile_user.email %}
+          <p class="profile-detail-text">Email: {{ profile_user.email }}</p>
         {% endif %}
+        <p class="profile-date">На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}</p>
+      </div>
 
-        <div class="profile-details">
-            <h2>
-                {% if profile_user.first_name or profile_user.last_name %}
-                    {{ profile_user.first_name }} {{ profile_user.last_name }}
-                {% else %}
-                    {{ profile_user.username }}
-                {% endif %}
-            </h2>
-            <p class="profile-detail-text">Логин: <strong>@{{ profile_user.username }}</strong></p>
-            {% if profile_user.email %}
-                <p class="profile-detail-text">Email: {{ profile_user.email }}</p>
-            {% endif %}
-            <p class="profile-date">На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}</p>
-        </div>
+      <div class="profile-actions">
+        <a href="{% url 'gallery:album_create' %}" class="btn-create-album">+ Создать альбом</a>
+        <a href="{% url 'gallery:favorites' %}" class="btn-edit-profile">⭐ Избранное</a>
 
-        <div class="profile-actions">
-            <a href="{% url 'users:profile_edit' %}" class="btn-edit-profile">
-                Редактировать профиль
-            </a>
-            <a href="{% url 'users:password_change' %}" class="btn-edit-profile">
-                Сменить пароль
-            </a>
-            <a href="{% url 'gallery:album_create' %}" class="btn-create-album">
-                + Создать альбом
-            </a>
-            <a href="{% url 'gallery:favorites' %}" class="btn-profile-favorites">
-                ⭐ Избранное
-            </a>
-        </div>
+        <details class="profile-settings-menu">
+          <summary class="btn-settings-toggle">⚙️ Параметры профиля</summary>
+          <div class="settings-dropdown">
+            <a href="{% url 'users:profile_edit' %}" class="settings-item">Редактировать профиль</a>
+            <a href="{% url 'users:password_change' %}" class="settings-item">Сменить пароль</a>
+            <hr class="settings-divider">
+            <a href="{% url 'users:account_delete' %}" class="settings-item settings-item-danger">Удалить профиль</a>
+          </div>
+        </details>
+      </div>
     </aside>
 
     <section class="profile-albums-section">
-        <h3 class="profile-albums-title">Мои альбомы ({{ user_albums.count }})</h3>
+      <h3 class="profile-albums-title">Мои альбомы ({{ user_albums.count }})</h3>
         
         <div class="profile-albums-grid">
-            {% if user_albums %}
-                {% include 'gallery/includes/_album_grid.html' with albums=user_albums %}
-            {% else %}
+      {% if user_albums %}
+        {% include 'gallery/includes/_album_grid.html' with albums=user_albums %}
+      {% else %}
                 <p class="gallery-empty">У вас пока нет созданных альбомов.</p>
-            {% endif %}
+      {% endif %}
         </div>
 
     </section>
-</div>
+  </div>
 {% endblock page_content %}

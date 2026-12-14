@@ -1,4 +1,4 @@
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import (
     LoginView,
@@ -12,9 +12,9 @@ from django.contrib.auth.views import (
 from django.db.models import Count, OuterRef, Subquery, IntegerField
 from django.db.models.functions import Coalesce
 from django.urls import reverse_lazy
-from django.views.generic import DetailView, UpdateView, CreateView
+from django.views.generic import DetailView, UpdateView, CreateView, FormView
 from gallery.models import Photo
-from .forms import UserProfileForm, UserRegisterForm, UserLoginForm
+from .forms import AccountDeleteForm, UserProfileForm, UserRegisterForm, UserLoginForm
 from .models import User
 
 
@@ -121,3 +121,20 @@ class UserPasswordResetConfirmView(PasswordResetConfirmView):
 
 class UserPasswordResetCompleteView(PasswordResetCompleteView):
     template_name = 'users/pages/password_reset_complete.html'
+
+
+class AccountDeleteView(LoginRequiredMixin, FormView):
+    form_class = AccountDeleteForm
+    template_name = 'users/pages/account_delete.html'
+    success_url = reverse_lazy('gallery:home_page')
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
+    def form_valid(self, form):
+        user = self.request.user
+        logout(self.request)
+        user.delete()
+        return super().form_valid(form)

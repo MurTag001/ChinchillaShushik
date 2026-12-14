@@ -10,6 +10,7 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(), name='logout'),
     path('profile/', views.ProfileDetailView.as_view(), name='profile'),
     path('profile/edit/', views.ProfileUpdateView.as_view(), name='profile_edit'),
+    path('profile/delete/', views.AccountDeleteView.as_view(), name='account_delete'),
     path('password-change/', views.UserPasswordChangeView.as_view(), name='password_change'),
     path('password-change/done/', views.UserPasswordChangeDoneView.as_view(), name='password_change_done'),
     path('password-reset/', views.UserPasswordResetView.as_view(), name='password_reset'),

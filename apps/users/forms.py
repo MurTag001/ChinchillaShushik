@@ -56,3 +56,20 @@ class UserProfileForm(UsernameValidationMixin, forms.ModelForm):
             'email': 'Электронная почта',
             'avatar': 'Аватарка',
         }
+
+
+class AccountDeleteForm(forms.Form):
+    password = forms.CharField(
+        label='Текущий пароль',
+        widget=forms.PasswordInput(attrs={'placeholder': 'Введите пароль для подтверждения'}),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_password(self):
+        password = self.cleaned_data.get('password')
+        if not self.user.check_password(password):
+            raise forms.ValidationError('Неверный пароль.')
+        return password

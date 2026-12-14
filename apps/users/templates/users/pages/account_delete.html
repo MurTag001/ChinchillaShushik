@@ -1,0 +1,31 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Удаление аккаунта{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'users/css/auth.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+  <a href="{% url 'users:profile' %}" class="back-link">&larr; Назад в профиль</a>
+
+  <div class="auth-container">
+    <h2 style="color: #dc2626;">Удаление аккаунта</h2>
+    <p style="text-align: center; color: #596258; font-size: 14px; margin-bottom: 20px;">
+      Внимание! Все ваши альбомы, фотографии и комментарии будут безвозвратно удалены.
+    </p>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-auth-submit" style="background-color: #dc2626;">
+        Удалить аккаунт навсегда
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      <a href="{% url 'users:profile' %}">Отмена</a>
+    </p>
+  </div>
+{% endblock page_content %}
