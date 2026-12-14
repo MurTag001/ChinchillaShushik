@@ -151,19 +151,21 @@ class AlbumListView(ListView):
     def render_to_response(self, context, **kwargs):
         if is_ajax_request(self.request):
             page_obj = context.get('page_obj')
+            template = (
+                'gallery/includes/_album_grid.html'
+                if isinstance(self, AlbumListView)
+                else 'gallery/includes/_photo_grid.html'
+            )
             html = render_to_string(
-                'gallery/includes/_album_grid.html',
+                template,
                 context,
                 request=self.request,
             )
-
-            if self.request.GET.get('append') == '1':
-                return JsonResponse({
-                    'html': html,
-                    'has_next': page_obj.has_next() if page_obj else False,
-                    'next_page': page_obj.next_page_number() if page_obj and page_obj.has_next() else None,
-                })
-            return HttpResponse(html, **kwargs)
+            return JsonResponse({
+                'html': html,
+                'has_next': page_obj.has_next() if page_obj else False,
+                'next_page': page_obj.next_page_number() if page_obj and page_obj.has_next() else None,
+            })
         return super().render_to_response(context, **kwargs)
 
 
@@ -227,18 +229,21 @@ class AlbumDetailView(DetailView):
     def render_to_response(self, context, **kwargs):
         if is_ajax_request(self.request):
             page_obj = context.get('page_obj')
+            template = (
+                'gallery/includes/_album_grid.html'
+                if isinstance(self, AlbumListView)
+                else 'gallery/includes/_photo_grid.html'
+            )
             html = render_to_string(
-                'gallery/includes/_photo_grid.html',
+                template,
                 context,
                 request=self.request,
             )
-            if self.request.GET.get('append') == '1':
-                return JsonResponse({
-                    'html': html,
-                    'has_next': page_obj.has_next() if page_obj else False,
-                    'next_page': page_obj.next_page_number() if page_obj and page_obj.has_next() else None,
-                })
-            return HttpResponse(html, **kwargs)
+            return JsonResponse({
+                'html': html,
+                'has_next': page_obj.has_next() if page_obj else False,
+                'next_page': page_obj.next_page_number() if page_obj and page_obj.has_next() else None,
+            })
         return super().render_to_response(context, **kwargs)
 
 

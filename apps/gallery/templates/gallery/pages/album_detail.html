@@ -38,39 +38,34 @@
             {% endif %}
         </div>
 
-        {% if is_author %}
-            <div class="album-actions">
-                {% if user.is_authenticated %}
-                    <button type="button"
-                            class="btn-favorite js-favorite-btn {% if is_favorited %}is-favorited{% endif %}"
-                            data-url="{% url 'gallery:album_favorite_toggle' album.pk %}">
-                        <span class="js-fav-icon">{% if is_favorited %}⭐{% else %}☆{% endif %}</span>
-                        <span class="js-fav-text">{% if is_favorited %}В избранном{% else %}В избранное{% endif %}</span>
-                    </button>
-                {% endif %}
+        <div class="album-actions">
+            {% if user.is_authenticated %}
+                <button type="button"
+                        class="btn-favorite js-favorite-btn {% if is_favorited %}is-favorited{% endif %}"
+                        data-url="{% url 'gallery:album_favorite_toggle' album.pk %}">
+                    <span class="js-fav-icon">{% if is_favorited %}⭐{% else %}☆{% endif %}</span>
+                    <span class="js-fav-text">{% if is_favorited %}В избранном{% else %}В избранное{% endif %}</span>
+                </button>
+            {% endif %}
 
-                {% if is_author %}
-                    <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">+ Добавить фото</a>
-                    <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">Редактировать</a>
-                    {% if photos %}
-                        <button type="button" class="btn-edit-album" id="btn-toggle-select-mode">
-                            Выбрать фото
-                        </button>
-                    {% endif %}
-                    <form method="post" action="{% url 'gallery:album_delete' album.pk %}" class="inline-form">
-                        {% csrf_token %}
-                        <button type="submit" class="btn-delete-album">Удалить</button>
-                    </form>
+            {% if is_author %}
+                <a href="{% url 'gallery:photo_add' album.pk %}" class="btn-add-photo">+ Добавить фото</a>
+                <a href="{% url 'gallery:album_update' album.pk %}" class="btn-edit-album">Редактировать</a>
+                {% if photos %}
+                    <button type="button" id="btn-toggle-select-mode" class="btn-edit-album">Выбрать фото</button>
                 {% endif %}
-            </div>
-        {% endif %}
-
+                <form action="{% url 'gallery:album_delete' album.pk %}" method="post" class="inline-form" onsubmit="return confirm('Удалить этот альбом?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-delete-album">Удалить</button>
+                </form>
+            {% endif %}
+        </div>
     </div>
 
-    <form method="get" 
-        class="gallery-filter-form js-ajax-filter" 
-        data-endpoint="{% url 'gallery:album_detail' album.pk %}" 
-        data-results="#photo-results">
+    <form method="get"
+          class="gallery-filter-form js-ajax-filter"
+          data-results="#photo-results"
+          data-endpoint="{% url 'gallery:album_detail' album.pk %}">
         {{ filter_form.q }}
         {{ filter_form.sort }}
         <button type="submit">Найти</button>
@@ -78,23 +73,17 @@
     </form>
 
     {% if is_author %}
-        <div class="bulk-actions-bar"
-            id="bulk-actions-bar"
-            data-delete-url="{% url 'gallery:photo_bulk_delete' album.pk %}"
-            hidden>
+        <div id="bulk-actions-bar"
+             class="bulk-actions-bar"
+             data-delete-url="{% url 'gallery:photo_bulk_delete' album.pk %}"
+             hidden>
             <div class="bulk-actions-info">
                 <span>Выбрано: <strong id="selected-photos-count">0</strong></span>
-                <button type="button" class="btn-select-all" id="btn-select-all">
-                    Выбрать все
-                </button>
+                <button type="button" id="btn-select-all" class="btn-select-all">Выбрать все</button>
             </div>
             <div class="bulk-actions-buttons">
-                <button type="button" class="btn-delete-album" id="btn-bulk-delete" disabled>
-                    Удалить выбранные
-                </button>
-                <button type="button" class="btn-cancel-select" id="btn-cancel-select">
-                    Отмена
-                </button>
+                <button type="button" id="btn-bulk-delete" class="btn-delete-album" disabled>Удалить выбранные</button>
+                <button type="button" id="btn-cancel-select" class="btn-cancel-select">Отмена</button>
             </div>
         </div>
     {% endif %}
@@ -104,11 +93,13 @@
     </div>
 
     <div id="infinite-scroll-sentinel"
-     class="scroll-sentinel"
-     data-has-next="{{ page_obj.has_next|yesno:'true,false' }}"
-     data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
-    <span class="scroll-loader" hidden>Загрузка...</span>
+         class="scroll-sentinel"
+         data-has-next="{{ page_obj.has_next|yesno:'true,false' }}"
+         data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
+        <span class="scroll-loader" hidden>Загрузка...</span>
     </div>
-
-<script type="module" src="{% static 'gallery/js/bulk_delete.js' %}"></script>
 {% endblock page_content %}
+
+{% block scripts %}
+    <script src="{% static 'gallery/js/bulk_delete.js' %}"></script>
+{% endblock scripts %}
