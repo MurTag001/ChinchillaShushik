@@ -1,6 +1,14 @@
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordChangeDoneView
+from django.contrib.auth.views import (
+    LoginView,
+    PasswordChangeView,
+    PasswordChangeDoneView,
+    PasswordResetView,
+    PasswordResetDoneView,
+    PasswordResetConfirmView,
+    PasswordResetCompleteView,
+)
 from django.db.models import Count, OuterRef, Subquery, IntegerField
 from django.db.models.functions import Coalesce
 from django.urls import reverse_lazy
@@ -93,3 +101,23 @@ class UserPasswordChangeView(PasswordChangeView):
 
 class UserPasswordChangeDoneView(PasswordChangeDoneView):
     template_name = 'users/pages/password_change_done.html'
+
+
+class UserPasswordResetView(PasswordResetView):
+    template_name = 'users/pages/password_reset.html'
+    email_template_name = 'users/emails/password_reset_email.html'
+    subject_template_name = 'users/emails/password_reset_subject.txt'
+    success_url = reverse_lazy('users:password_reset_done')
+
+
+class UserPasswordResetDoneView(PasswordResetDoneView):
+    template_name = 'users/pages/password_reset_done.html'
+
+
+class UserPasswordResetConfirmView(PasswordResetConfirmView):
+    template_name = 'users/pages/password_reset_confirm.html'
+    success_url = reverse_lazy('users:password_reset_complete')
+
+
+class UserPasswordResetCompleteView(PasswordResetCompleteView):
+    template_name = 'users/pages/password_reset_complete.html'
