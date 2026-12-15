@@ -3,7 +3,7 @@ name: Deploy ChinchillaShushik to VPS
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
@@ -16,9 +16,11 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           password: ${{ secrets.VPS_PASSWORD }}
+          script_stop: true
           script: |
+            set -e
             cd /var/www/ChinchillaShushik
-            git pull origin main
+            git pull origin master
             source venv/bin/activate
             pip install -r requirements.txt
             python manage.py migrate
