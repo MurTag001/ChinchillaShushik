@@ -29,7 +29,8 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '168.113.168.33', 'chinchillashushik.ru', 'www.chinchillashushik.ru']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+ALLOWED_HOSTS = ['chinchillashushik.ru', 'www.chinchillashushik.ru', '168.113.168.33', '127.0.0.1', 'localhost']
 
 
 # Application definition
