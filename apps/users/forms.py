@@ -1,10 +1,11 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from .models import User
+from .models import DirectMessage, User 
 
 
 RESERVED_USERNAMES = {'admin', 'administrator', 'register', 'login', 'logout', 'profile',
                       'password-change', 'password-reset', 'settings', 'api', 'static', 'media',
+                      'messages',
                       }
 
 
@@ -73,3 +74,25 @@ class AccountDeleteForm(forms.Form):
         if not self.user.check_password(password):
             raise forms.ValidationError('Неверный пароль.')
         return password
+
+
+class DirectMessageForm(forms.ModelForm):
+    class Meta:
+        model = DirectMessage
+        fields = ['body']
+        labels = {'body': ''}
+        widgets = {
+            'body': forms.Textarea(
+                attrs={
+                    'rows': 3,
+                    'placeholder': 'Напишите сообщение...',
+                    'maxlength': 2000,
+                }
+            ),
+        }
+
+    def clean_body(self):
+        body = self.cleaned_data['body'].strip()
+        if not body:
+            raise forms.ValidationError('Сообщение не может быть пустым.')
+        return body

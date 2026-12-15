@@ -1,0 +1,55 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Диалог с {{ interlocutor.username }}{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'users/css/messages.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+  <a href="{% url 'users:inbox' %}" class="back-link">&larr; Все диалоги</a>
+
+  <div class="dm-container">
+    <div class="dm-header">
+      <a href="{% url 'users:public_profile' interlocutor.username %}" class="dm-header-link">
+        {% if interlocutor.avatar %}
+          <img src="{{ interlocutor.avatar.url }}" alt="{{ interlocutor.username }}" class="dm-avatar">
+        {% else %}
+          <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="dm-avatar">
+        {% endif %}
+        <span>{{ interlocutor.first_name|default:interlocutor.username }}</span>
+      </a>
+    </div>
+
+    <div class="dm-thread" id="dm-thread">
+      {% for msg in chat_messages %}
+        <div class="dm-bubble {% if msg.sender_id == user.pk %}is-mine{% else %}is-other{% endif %}">
+          <div class="dm-text">{{ msg.body|linebreaksbr }}</div>
+          <div class="dm-meta">
+            {{ msg.created_at|date:"d.m H:i" }}
+            {% if msg.sender_id == user.pk %}
+              · {% if msg.is_read %}прочитано{% else %}отправлено{% endif %}
+            {% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <p class="dm-empty">Начните переписку первым сообщением.</p>
+      {% endfor %}
+    </div>
+
+    <form method="post" class="dm-form">
+      {% csrf_token %}
+      {{ form.body }}
+      {{ form.body.errors }}
+      <button type="submit" class="dm-send-btn">Отправить</button>
+    </form>
+  </div>
+{% endblock page_content %}
+
+{% block scripts %}
+  <script>
+    const thread = document.getElementById('dm-thread');
+    if (thread) thread.scrollTop = thread.scrollHeight;
+  </script>
+{% endblock scripts %}

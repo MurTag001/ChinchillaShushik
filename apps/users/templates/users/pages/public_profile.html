@@ -27,6 +27,13 @@
             </h2>
             <p class="profile-detail-text">Логин: <strong>{{ profile_user.username }}</strong></p>
             <p class="profile-date">На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}</p>
+            {% if user.is_authenticated and user != profile_user %}
+            <div class="profile-actions">
+                <a href="{% url 'users:conversation' profile_user.username %}" class="btn-edit-profile">
+                Написать сообщение
+                </a>
+            </div>
+            {% endif %}
         </div>
 
         {% if user == profile_user %}

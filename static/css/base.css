@@ -38,3 +38,40 @@ main {
 .back-link:hover {
   text-decoration: underline;
 }
+
+.nav-messages-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #FFFFFF;
+    color: #354238;
+    border: 1px solid #E5E7DE;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-messages-btn:hover {
+    background: #F7F8F5;
+    border-color: #D5D8CE;
+}
+
+.nav-messages-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #71866A;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-sizing: border-box;
+}

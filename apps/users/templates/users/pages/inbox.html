@@ -1,0 +1,53 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block page_title %}{{ block.super }} | Сообщения{% endblock page_title %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'users/css/messages.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+  <a href="{% url 'users:profile' %}" class="back-link">&larr; Назад в профиль</a>
+
+  <div class="dm-container">
+    <h2>Личные сообщения</h2>
+
+    {% if items %}
+      <div class="dm-list">
+        {% for item in items %}
+          <a href="{% url 'users:conversation' item.interlocutor.username %}" class="dm-item">
+            {% if item.interlocutor.avatar %}
+              <img src="{{ item.interlocutor.avatar.url }}" alt="{{ item.interlocutor.username }}" class="dm-avatar">
+            {% else %}
+              <img src="{% static 'images/favicon.png' %}" alt="Аватар" class="dm-avatar">
+            {% endif %}
+
+            <div class="dm-item-body">
+              <div class="dm-item-top">
+                <strong>{{ item.interlocutor.first_name|default:item.interlocutor.username }}</strong>
+                {% if item.conversation.last_created_at %}
+                  <span class="dm-time">{{ item.conversation.last_created_at|date:"d.m.Y H:i" }}</span>
+                {% endif %}
+              </div>
+              <p class="dm-preview">
+                {% if item.conversation.last_body %}
+                  {% if item.conversation.last_sender_id == user.pk %}Вы: {% endif %}
+                  {{ item.conversation.last_body|truncatechars:70 }}
+                {% else %}
+                  Сообщений пока нет
+                {% endif %}
+              </p>
+            </div>
+
+            {% if item.conversation.unread_count %}
+              <span class="dm-unread">{{ item.conversation.unread_count }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="dm-empty">Диалогов пока нет. Откройте профиль любого автора и нажмите «Написать».</p>
+    {% endif %}
+  </div>
+{% endblock page_content %}
