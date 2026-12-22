@@ -162,3 +162,55 @@
     text-align: center;
     padding: 20px 0;
 }
+
+.dm-thread {
+    overflow-x: hidden;
+}
+
+.dm-bubble a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.dm-shared-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 220px;
+    margin-top: 6px;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dm-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.dm-thumb {
+    display: block;
+    width: 180px;
+    height: 120px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.dm-file-link {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.08);
+    color: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.dm-bubble.is-mine .dm-file-link {
+    background: rgba(255, 255, 255, 0.18);
+}

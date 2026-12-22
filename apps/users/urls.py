@@ -18,6 +18,7 @@ urlpatterns = [
     path('password-reset/<uidb64>/<token>/', views.UserPasswordResetConfirmView.as_view(), name='password_reset_confirm'),
     path('password-reset/complete/', views.UserPasswordResetCompleteView.as_view(), name='password_reset_complete'),
     path('messages/', views.InboxView.as_view(), name='inbox'),
+    path('messages/share/', views.share_gallery_item, name='share_gallery_item'),
     path('messages/<str:username>/', views.ConversationView.as_view(), name='conversation'),
     path('<str:username>/', views.PublicProfileView.as_view(), name='public_profile'),
 ]

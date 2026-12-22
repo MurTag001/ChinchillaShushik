@@ -33,7 +33,15 @@
               <p class="dm-preview">
                 {% if item.conversation.last_body %}
                   {% if item.conversation.last_sender_id == user.pk %}Вы: {% endif %}
-                  {{ item.conversation.last_body|truncatechars:70 }}
+                  {% if item.conversation.last_body %}
+                    {{ item.conversation.last_body|truncatechars:70 }}
+                  {% elif item.conversation.last_shared_photo_id %}
+                    Фото из галереи
+                  {% elif item.conversation.last_shared_album_id %}
+                    Альбом из галереи
+                  {% else %}
+                    Вложение
+                  {% endif %}
                 {% else %}
                   Сообщений пока нет
                 {% endif %}

@@ -440,3 +440,85 @@
 .btn-reply[hidden] {
     display: none !important;
 }
+
+.share-dm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #ECEDE6;
+}
+
+.share-dm-form select,
+.share-dm-form input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #D5D8CE;
+  border-radius: 8px;
+  background-color: #F5F6F0;
+  color: #354238;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.share-dm-form select:focus,
+.share-dm-form input[type="text"]:focus {
+  outline: none;
+  border-color: #71866A;
+  background-color: #FFFFFF;
+}
+
+.share-dm-form button[type="submit"] {
+  width: 100%;
+  padding: 9px 16px;
+  background-color: #71866A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.share-dm-form button[type="submit"]:hover {
+  background-color: #586F52;
+}
+
+.share-dm-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.share-dm-popover[hidden] {
+  display: none !important;
+}
+
+.share-dm-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 240px;
+  padding: 12px;
+  margin: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #C9D4C2;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.share-dm-popover select,
+.share-dm-popover input[type="text"],
+.share-dm-popover button[type="submit"] {
+  width: 100%;
+  min-width: 0;
+}

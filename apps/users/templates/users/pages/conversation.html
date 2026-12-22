@@ -1,5 +1,5 @@
 {% extends "gallery/base.html" %}
-{% load static %}
+{% load static message_extras %}
 
 {% block page_title %}{{ block.super }} | Диалог с {{ interlocutor.username }}{% endblock page_title %}
 
@@ -25,7 +25,52 @@
     <div class="dm-thread" id="dm-thread">
       {% for msg in chat_messages %}
         <div class="dm-bubble {% if msg.sender_id == user.pk %}is-mine{% else %}is-other{% endif %}">
-          <div class="dm-text">{{ msg.body|linebreaksbr }}</div>
+          {% if msg.body %}
+            <div>{{ msg.body|message_links|linebreaksbr }}</div>
+          {% endif %}
+
+          {% if msg.shared_photo %}
+            <a href="{{ msg.shared_photo.get_absolute_url }}" class="dm-shared-card">
+              <img
+                src="{{ msg.shared_photo.image.url }}"
+                alt="{{ msg.shared_photo.title|default:'Фото из галереи' }}"
+                class="dm-thumb"
+              >
+              <span>{{ msg.shared_photo.title|default:msg.shared_photo.album.title }}</span>
+            </a>
+          {% elif msg.shared_album %}
+            <a href="{{ msg.shared_album.get_absolute_url }}" class="dm-shared-card">
+              {% if msg.shared_album.cover %}
+                <img
+                  src="{{ msg.shared_album.cover.url }}"
+                  alt="{{ msg.shared_album.title }}"
+                  class="dm-thumb"
+                >
+              {% endif %}
+              <span>Альбом: {{ msg.shared_album.title }}</span>
+            </a>
+          {% endif %}
+
+          {% if msg.attachments.all %}
+            <div class="dm-attachments">
+              {% for att in msg.attachments.all %}
+                {% if att.is_image %}
+                  <a href="{{ att.file.url }}" target="_blank" rel="noopener noreferrer">
+                    <img
+                      src="{{ att.file.url }}"
+                      alt="{{ att.original_name }}"
+                      class="dm-thumb"
+                    >
+                  </a>
+                {% else %}
+                  <a href="{{ att.file.url }}" download="{{ att.original_name }}" class="dm-file-link">
+                    {{ att.original_name }} ({{ att.file_size|filesizeformat }})
+                  </a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+
           <div class="dm-meta">
             {{ msg.created_at|date:"d.m H:i" }}
             {% if msg.sender_id == user.pk %}
@@ -38,10 +83,13 @@
       {% endfor %}
     </div>
 
-    <form method="post" class="dm-form">
+    <form method="post" enctype="multipart/form-data" class="dm-form">
       {% csrf_token %}
+      {{ form.non_field_errors }}
       {{ form.body }}
       {{ form.body.errors }}
+      <input type="file" name="attachments" multiple>
+      {{ form.attachments.errors }}
       <button type="submit" class="dm-send-btn">Отправить</button>
     </form>
   </div>

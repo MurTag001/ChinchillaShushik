@@ -1,4 +1,5 @@
 import json
+from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
@@ -26,6 +27,7 @@ from .forms import (
     PhotoSearchForm,
 )
 
+User = get_user_model()
 
 def is_ajax_request(request):
     return request.headers.get('x-requested-with') == 'XMLHttpRequest'
@@ -193,6 +195,16 @@ class AlbumDetailView(DetailView):
             comments_count=Count('comments', distinct=True),
         )
 
+        user = self.request.user
+        if user.is_authenticated:
+            context['share_recipients'] = (
+                User.objects.exclude(pk=user.pk)
+                .only('id', 'username')
+                .order_by('username')
+            )
+        else:
+            context['share_recipients'] = User.objects.none()
+
         if self.filter_form.is_valid():
             query = self.filter_form.cleaned_data.get('q', '').strip()
             sort = self.filter_form.cleaned_data.get('sort') or 'newest'
@@ -337,6 +349,15 @@ class PhotoDetailView(DetailView):
         context['is_author'] = user.is_authenticated and self.request.user == self.object.album.author
         context['is_liked'] = user.is_authenticated and self.object.likes.filter(pk=user.pk).exists()
         context['is_favorited'] = user.is_authenticated and self.object.favorites.filter(pk=user.pk).exists()
+
+        if user.is_authenticated:
+            context['share_recipients'] = (
+                User.objects.exclude(pk=user.pk)
+                .only('id', 'username')
+                .order_by('username')
+            )
+        else:
+            context['share_recipients'] = User.objects.none()
 
         all_comments = list(self.object.comments.select_related('author'))
         comment_map = {c.pk: c for c in all_comments}

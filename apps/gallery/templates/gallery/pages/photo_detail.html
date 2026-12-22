@@ -78,6 +78,37 @@
                 {% endif %}
             </div>
 
+            {% if user.is_authenticated %}
+            <div class="share-dm-wrapper">
+                <button
+                type="button"
+                class="btn-edit-album share-dm-toggle"
+                aria-expanded="false"
+                >
+                Поделиться
+                </button>
+
+                <form
+                method="post"
+                action="{% url 'users:share_gallery_item' %}"
+                class="share-dm-form share-dm-popover"
+                hidden
+                >
+                {% csrf_token %}
+                <input type="hidden" name="photo_id" value="{{ photo.pk }}">
+                <select name="recipient_id" required>
+                    <option value="" disabled selected>Выберите получателя</option>
+                    {% for person in share_recipients %}
+                    <option value="{{ person.pk }}">{{ person.username }}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="body" maxlength="2000" placeholder="Добавить подпись">
+                <button type="submit">Отправить в ЛС</button>
+                </form>
+            </div>
+            {% endif %}
+
+
             {% if is_author %}
                 <form action="{% url 'gallery:photo_delete' photo.pk %}" method="post" class="delete-photo-form" onsubmit="return confirm('Вы уверены, что хотите удалить эту фотографию?');">
                     {% csrf_token %}

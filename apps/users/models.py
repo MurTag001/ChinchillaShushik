@@ -92,6 +92,26 @@ class Conversation(models.Model):
         return f'{self.user1.username} ↔ {self.user2.username}'
 
 
+ALLOWED_EXTENSIONS = {
+    '.jpg', '.jpeg', '.png', '.webp', '.gif',
+    '.pdf', '.txt', '.zip', '.doc', '.docx',
+}
+IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+MAX_FILE_SIZE_MB = 10
+
+
+def validate_direct_attachment(file):
+    ext = os.path.splitext(file.name)[1].lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise ValidationError(f'Формат {ext or "без расширения"} не поддерживается.')
+    if file.size > MAX_FILE_SIZE_MB * 1024 * 1024:
+        raise ValidationError(f'Размер файла превышает {MAX_FILE_SIZE_MB} МБ.')
+
+
+def direct_attachment_path(instance, filename):
+    return f'users/messages/conv_{instance.message.conversation_id}/%Y/%m/{filename}'
+
+
 class DirectMessage(models.Model):
     conversation = models.ForeignKey(
         Conversation,
@@ -105,7 +125,27 @@ class DirectMessage(models.Model):
         related_name='sent_direct_messages',
         verbose_name='Отправитель',
     )
-    body = models.TextField(max_length=2000, verbose_name='Сообщение')
+    body = models.TextField(
+        max_length=2000,
+        blank=True,
+        verbose_name='Сообщение',
+    )
+    shared_photo = models.ForeignKey(
+        'gallery.Photo',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='shared_in_messages',
+        verbose_name='Пересланное фото',
+    )
+    shared_album = models.ForeignKey(
+        'gallery.Album',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='shared_in_messages',
+        verbose_name='Пересланный альбом',
+    )
     is_read = models.BooleanField(default=False, verbose_name='Прочитано')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Отправлено')
 
@@ -114,5 +154,52 @@ class DirectMessage(models.Model):
         verbose_name_plural = 'Личные сообщения'
         ordering = ['created_at', 'pk']
 
+    def clean(self):
+        if self.shared_photo_id and self.shared_album_id:
+            raise ValidationError('Можно переслать либо фото, либо альбом.')
+
     def __str__(self):
-        return f'{self.sender.username}: {self.body[:30]}'
+        if self.body:
+            preview = self.body[:30]
+        elif self.shared_photo_id:
+            preview = 'Фото из галереи'
+        elif self.shared_album_id:
+            preview = 'Альбом из галереи'
+        else:
+            preview = 'Вложение'
+        return f'{self.sender.username}: {preview}'
+
+
+
+class DirectMessageAttachment(models.Model):
+    message = models.ForeignKey(
+        DirectMessage,
+        on_delete=models.CASCADE,
+        related_name='attachments',
+        verbose_name='Сообщение',
+    )
+    file = models.FileField(
+        upload_to='users/messages/%Y/%m/',
+        validators=[validate_direct_attachment],
+        verbose_name='Файл',
+    )
+    original_name = models.CharField(max_length=255, verbose_name='Имя файла')
+    file_size = models.PositiveIntegerField(default=0, verbose_name='Размер (байт)')
+    uploaded_at = models.DateTimeField(auto_now_add=True, verbose_name='Загружен')
+
+    class Meta:
+        verbose_name = 'Вложение сообщения'
+        verbose_name_plural = 'Вложения сообщений'
+
+    @property
+    def is_image(self):
+        return os.path.splitext(self.original_name)[1].lower() in IMAGE_EXTENSIONS
+
+    def __str__(self):
+        return self.original_name
+
+
+@receiver(post_delete, sender=DirectMessageAttachment)
+def delete_direct_attachment_file(sender, instance, **kwargs):
+    if instance.file and os.path.isfile(instance.file.path):
+        os.remove(instance.file.path)

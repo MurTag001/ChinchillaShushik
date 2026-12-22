@@ -1,6 +1,7 @@
 import '/static/gallery/js/ajax_search.js';
 import './scroll-tools.js';
 import './favorites.js';
+import './share_dm.js';
 
 export function formatLocalDate(isoString) {
     const date = new Date(isoString);
